@@ -524,8 +524,9 @@ Aspire Leaders Program 2026 graduate · SciX India Hackathon finalist
 
 [![GitHub followers](https://img.shields.io/github/followers/soneom14?style=social)](https://github.com/soneom14)
 [![PacketGuard stars](https://img.shields.io/github/stars/soneom14/-PacketGuard?style=social)](https://github.com/soneom14/-PacketGuard)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Om%20Sone-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/om-sone-ba591a352/)
 
-[GitHub Profile](https://github.com/soneom14) · [▶️ PacketGuard Live Demo](https://soneom14.github.io/-PacketGuard/) · [PacketGuard Repo](https://github.com/soneom14/-PacketGuard) · [🛰️ ThreatScope (sister project)](https://soneom14.github.io/threatscope/)
+[GitHub Profile](https://github.com/soneom14) · [💼 LinkedIn — Om Sone](https://www.linkedin.com/in/om-sone-ba591a352/) · [▶️ PacketGuard Live Demo](https://soneom14.github.io/-PacketGuard/) · [PacketGuard Repo](https://github.com/soneom14/-PacketGuard) · [🛰️ ThreatScope (sister project)](https://soneom14.github.io/threatscope/)
 
 </div>
 
