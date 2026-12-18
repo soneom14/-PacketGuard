@@ -1044,11 +1044,17 @@ function answerMission(answer) {
 
     if (answer === correctAnswer) {
 
-        // Prevent repeatedly earning points
+        // Prevent repeatedly earning points,
+        // including after a page reload
         if (
             feedback.dataset.completed ===
-            "true"
+            "true" ||
+            localStorage.getItem(
+                "packetguardMission01"
+            ) === "completed"
         ) {
+            feedback.dataset.completed = "true";
+            unlockMission02();
             return;
         }
 
@@ -1279,7 +1285,10 @@ document.addEventListener(
 // =========================================
 
 let mission02Result = null;
-let mission02Completed = false;
+let mission02Completed =
+    localStorage.getItem(
+        "packetguardMission02"
+    ) === "completed";
 
 
 // =========================================
@@ -1503,6 +1512,8 @@ function answerMission02(answer) {
 
         mission02Completed = true;
 
+        recordMissionAttempt(true);
+
 
         // Award 50 XP
         score += 50;
@@ -1603,6 +1614,10 @@ function answerMission02(answer) {
             "true"
         );
 
+        // Unlock the next mission immediately,
+        // without needing a page reload
+        unlockMission03();
+
 
     }
 
@@ -1611,6 +1626,8 @@ function answerMission02(answer) {
     // =========================================
 
     else {
+
+        recordMissionAttempt(false);
 
         if (status) {
 
@@ -1705,7 +1722,10 @@ document.addEventListener(
 // =========================================
 
 let mission03Result = null;
-let mission03Completed = false;
+let mission03Completed =
+    localStorage.getItem(
+        "packetguardMission03"
+    ) === "completed";
 
 
 // =========================================
@@ -1966,6 +1986,8 @@ function answerMission03(answer) {
         mission03Completed =
             true;
 
+        recordMissionAttempt(true);
+
 
         // Award 50 XP
         score += 50;
@@ -2074,6 +2096,10 @@ function answerMission03(answer) {
             "true"
         );
 
+        // Unlock the next mission immediately,
+        // without needing a page reload
+        unlockMission04();
+
     }
 
 
@@ -2082,6 +2108,8 @@ function answerMission03(answer) {
     // =========================================
 
     else {
+
+        recordMissionAttempt(false);
 
         if (status) {
 
@@ -2165,7 +2193,10 @@ document.addEventListener(
 // =========================================
 
 let mission04Result = null;
-let mission04Completed = false;
+let mission04Completed =
+    localStorage.getItem(
+        "packetguardMission04"
+    ) === "completed";
 
 
 // =========================================
@@ -2420,6 +2451,8 @@ function answerMission04(answer) {
         mission04Completed =
             true;
 
+        recordMissionAttempt(true);
+
 
         // Award 50 XP
 
@@ -2532,6 +2565,10 @@ function answerMission04(answer) {
             "true"
         );
 
+        // Unlock the next mission immediately,
+        // without needing a page reload
+        unlockMission05();
+
     }
 
 
@@ -2540,6 +2577,8 @@ function answerMission04(answer) {
     // =========================================
 
     else {
+
+        recordMissionAttempt(false);
 
         if (status) {
 
@@ -2623,7 +2662,10 @@ document.addEventListener(
 // =========================================
 
 let mission05Result = null;
-let mission05Completed = false;
+let mission05Completed =
+    localStorage.getItem(
+        "packetguardMission05"
+    ) === "completed";
 
 function unlockMission05() {
     const panel = document.getElementById("mission05Panel");
@@ -2747,6 +2789,8 @@ function answerMission05(answer) {
 
         mission05Completed = true;
 
+        recordMissionAttempt(true);
+
         score += 50;
 
         localStorage.setItem(
@@ -2818,7 +2862,13 @@ function answerMission05(answer) {
             "true"
         );
 
+        // Unlock the next mission immediately,
+        // without needing a page reload
+        unlockMission06();
+
     } else {
+
+        recordMissionAttempt(false);
 
         if (status) {
 
@@ -2873,7 +2923,10 @@ document.addEventListener(
 // =========================================
 
 let mission06Result = null;
-let mission06Completed = false;
+let mission06Completed =
+    localStorage.getItem(
+        "packetguardMission06"
+    ) === "completed";
 
 function unlockMission06() {
     const panel = document.getElementById("mission06Panel");
@@ -3008,6 +3061,8 @@ function answerMission06(answer) {
 
         mission06Completed = true;
 
+        recordMissionAttempt(true);
+
         score += 100;
 
         localStorage.setItem(
@@ -3019,6 +3074,8 @@ function answerMission06(answer) {
             "packetguardMission06",
             "completed"
         );
+
+        updateCompletionPanel();
 
         updateLevel();
 
@@ -3086,6 +3143,8 @@ function answerMission06(answer) {
         }
 
     } else {
+
+        recordMissionAttempt(false);
 
         if (status) {
 

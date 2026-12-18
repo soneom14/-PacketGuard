@@ -35,6 +35,12 @@ loginForm.addEventListener("submit", function (event) {
         username
     );
 
+    // Dashboard reads this key for the profile name
+    localStorage.setItem(
+        "packetguardUsername",
+        username
+    );
+
 
     loginMessage.textContent =
         "✓ Access granted. Entering Security Lab...";

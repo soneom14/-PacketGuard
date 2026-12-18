@@ -287,6 +287,46 @@ function updateDashboardAccuracy() {
 
 
     // -----------------------------------------
+    // Mission accuracy from recorded attempts
+    // (packetguardAttempts / packetguardCorrect,
+    // written by the simulator mission handlers)
+    // -----------------------------------------
+
+    const attempts =
+        Number(
+            localStorage.getItem(
+                "packetguardAttempts"
+            )
+        ) || 0;
+
+    const correct =
+        Number(
+            localStorage.getItem(
+                "packetguardCorrect"
+            )
+        ) || 0;
+
+    const missionAccuracy =
+        attempts > 0
+            ? Math.round(
+                (correct / attempts) * 100
+            )
+            : 0;
+
+    const missionAccuracyElement =
+        document.getElementById(
+            "missionAccuracyValue"
+        );
+
+    if (missionAccuracyElement) {
+
+        missionAccuracyElement.textContent =
+            missionAccuracy + "%";
+
+    }
+
+
+    // -----------------------------------------
     // Security Analytics card
     // -----------------------------------------
 

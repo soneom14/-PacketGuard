@@ -109,7 +109,7 @@ def generate_normal_stream(count):
 
 def inject_packet_loss(packets):
 
-    if len(packets) < 5:
+    if len(packets) < 3:
         return
 
     # Remove one packet from the middle
@@ -129,7 +129,7 @@ def inject_packet_loss(packets):
 
 def inject_duplicate(packets):
 
-    if len(packets) < 4:
+    if len(packets) < 2:
         return
 
     index = len(packets) // 3
@@ -162,13 +162,18 @@ def inject_duplicate(packets):
 
 def inject_reordering(packets):
 
-    if len(packets) < 6:
+    if len(packets) < 2:
         return
 
     # Choose two different packets that are
     # unlikely to be the duplicate packet.
-    first_index = 2
-    second_index = 4
+    # Small streams swap the first two packets.
+    if len(packets) >= 6:
+        first_index = 2
+        second_index = 4
+    else:
+        first_index = 0
+        second_index = 1
 
     # Store their sequence numbers
     first_sequence = packets[first_index]["sequence"]
@@ -192,10 +197,14 @@ def inject_reordering(packets):
 
 def inject_tampering(packets):
 
-    if len(packets) < 3:
+    if len(packets) < 1:
         return
 
-    index = len(packets) - 2
+    index = (
+        len(packets) - 2
+        if len(packets) >= 3
+        else len(packets) - 1
+    )
 
     packets[index]["integrity"] = "INVALID"
 

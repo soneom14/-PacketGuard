@@ -12,7 +12,8 @@
 <img src="https://img.shields.io/badge/Domain-Cybersecurity-red?style=for-the-badge">
 <img src="https://img.shields.io/badge/Backend-Python%20%7C%20Flask-blue?style=for-the-badge">
 <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-orange?style=for-the-badge">
-<img src="https://img.shields.io/badge/Status-Active%20Development-success?style=for-the-badge">
+<img src="https://img.shields.io/badge/Status-Complete%20%2F%20Stable-success?style=for-the-badge">
+<img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge">
 
 </p>
 
@@ -23,53 +24,23 @@
 - [Project Overview](#-project-overview)
 - [Problem Statement](#-problem-statement)
 - [Proposed Solution](#-proposed-solution)
-- [Project Objectives](#-project-objectives)
 - [Key Features](#-key-features)
 - [System Architecture](#️-system-architecture)
-- [Detailed Architecture](#-detailed-system-architecture)
-- [Application Architecture](#-application-architecture)
-- [Data Flow Architecture](#-data-flow-architecture)
-- [Module Architecture](#-module-architecture)
-- [Technology Stack](#️-technology-stack)
-- [Project Structure](#-project-structure)
-- [Frontend Architecture](#-frontend-architecture)
-- [Backend Architecture](#-backend-architecture)
 - [Packet Engine](#-packet-engine)
-- [Packet Generator](#-packet-generator)
-- [Packet Analyzer](#-packet-analyzer)
-- [Packet Structure](#-packet-structure)
-- [Packet Lifecycle](#-packet-lifecycle)
-- [Anomaly Detection](#-anomaly-detection)
-- [Threat Detection](#-threat-detection)
-- [Integrity Verification](#-integrity-verification)
-- [Risk Scoring](#-risk-scoring)
-- [Gamification Architecture](#-gamification-architecture)
+- [Anomaly & Threat Detection](#-anomaly--threat-detection)
 - [Mission System](#-mission-system)
-- [Database Architecture](#️-database-architecture)
-- [API Architecture](#-api-architecture)
 - [API Endpoints](#-api-endpoints)
-- [User Workflow](#-user-workflow)
-- [System Workflow](#-system-workflow)
-- [Proposed Methodology](#-proposed-methodology)
-- [Subject Integration](#-subject-integration)
-- [Literature Survey](#-literature-survey)
-- [Research Gap](#-research-gap)
-- [Feasibility Study](#-feasibility-study)
-- [Testing Strategy](#-testing-strategy)
 - [Installation](#-installation)
 - [Running the Project](#️-running-the-project)
-- [Git Workflow](#-git-workflow)
+- [How to Play](#-how-to-play)
+- [Project Structure](#-project-structure)
+- [Technology Stack](#️-technology-stack)
+- [Testing](#-testing)
 - [Configuration](#-configuration)
-- [Screenshots](#-screenshots)
-- [Development Roadmap](#️-development-roadmap)
-- [Future Scope](#-future-scope)
+- [Roadmap & Future Scope](#️-roadmap--future-scope)
 - [Security & Ethical Use](#-security--ethical-use)
-- [Educational Benefits](#-educational-benefits)
-- [Expected Outcome](#-expected-outcome)
-- [Project Information](#-project-information)
-- [Team](#-team)
-- [Disclaimer](#️-disclaimer)
-- [Project Vision](#-project-vision)
+- [Author](#-author)
+- [License](#-license)
 
 ---
 
@@ -96,7 +67,7 @@ PacketGuard addresses this problem by providing a controlled virtual network env
 13. Earn XP and scores.
 14. Progress through cybersecurity missions.
 
-The project combines **Computer Networks, Cybersecurity, Algorithms, Software Engineering, Artificial Intelligence concepts, Software Simulation and Gamification** into a single educational platform.
+The project combines **Computer Networks, Cybersecurity, Algorithms, Software Engineering, rule-based threat detection, Software Simulation and Gamification** into a single educational platform.
 
 ---
 
@@ -138,3 +109,361 @@ GET FEEDBACK
 EARN XP
    ↓
 LEVEL UP
+```
+
+A Python packet engine generates realistic simulated traffic (source/destination IPs, ports, TCP/UDP, sequence numbers, packet sizes, integrity flags) and can inject four classic network anomalies — **packet loss, duplicate packets, packet reordering, and packet tampering** — either individually or combined in a "mixed" scenario. A packet analyzer inspects sequence numbers and integrity flags to detect those anomalies, and a rule-based threat detector translates the analysis into security findings with severity and risk scores (for example, an integrity failure becomes a possible tampering attack, and duplicate sequence numbers become possible replay activity).
+
+On top of the engine sits a gamified frontend: a login screen, a security dashboard with live analytics (XP, level, rank, mission completion, mission accuracy), and a simulator with **six investigation missions** that unlock one after another. Each mission generates fresh traffic from the backend, asks the player to identify what happened, awards XP for correct answers, and tracks answer accuracy across all missions. Progress is stored in the browser's `localStorage`, so it survives page reloads.
+
+Everything runs locally with a single Flask server — no database, no external services, and no real network traffic is ever captured or sent.
+
+---
+
+# ✨ Key Features
+
+- **Simulated packet generation** — realistic packet metadata with sequential sequence numbers starting at 1000.
+- **Four anomaly injectors** — packet loss, duplicates, reordering, and tampering, plus a combined `mixed` scenario.
+- **Packet analyzer** — detects missing sequences (loss), repeated sequences (duplicates), out-of-order sequences (reordering), and integrity failures.
+- **Rule-based threat detector** — maps anomalies to threats (`POSSIBLE_TAMPERING`, `POSSIBLE_REPLAY_ACTIVITY`, `SUSPICIOUS_PACKET_ORDER`, `EXCESSIVE_PACKET_LOSS`, `SUSPICIOUS_PORT_ACTIVITY`) with severity, risk score, and overall risk level.
+- **Six gamified missions** — progressive investigations that unlock in sequence, from a first traffic identification to a final mixed-anomaly challenge worth 100 XP.
+- **XP, levels & ranks** — Recruit → Analyst → Defender → Threat Hunter → Security Specialist.
+- **Mission accuracy tracking** — every answer (right or wrong, across all six missions) is recorded and shown on the dashboard.
+- **Security dashboard** — profile, level progress, completion rate, mission accuracy, investigations, and anomalies detected, all read from saved progress.
+- **REST API** — `GET /api/health` and `POST /api/simulate` with input validation and count clamping (1–100 packets).
+- **Automated tests** — 28 stdlib `unittest` tests covering the generator, analyzer, threat detector, and API.
+- **Zero-build frontend** — plain HTML/CSS/JavaScript served directly by Flask.
+
+---
+
+# 🏗️ System Architecture
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│                        Browser (UI)                          │
+│                                                              │
+│  index.html ──► dashboard.html ──► simulator.html            │
+│  (login)        (analytics)        (missions + packet table) │
+│       │              │                     │                 │
+│  js/login.js    js/dashboard.js       js/simulator.js        │
+│                                                              │
+│              progress in localStorage                        │
+│   (XP, missions completed, attempts, correct answers)        │
+└──────────────────────────────┬──────────────────────────────┘
+                               │  POST /api/simulate
+                               │  GET  /api/health
+┌──────────────────────────────▼──────────────────────────────┐
+│                    Flask backend (backend/app.py)            │
+│         serves frontend/ + JSON API, validates input         │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+┌──────────────────────────────▼──────────────────────────────┐
+│                     Packet Engine (Python)                   │
+│                                                              │
+│  packet_generator ──► packet_analyzer ──► threat_detector    │
+│  (simulate traffic     (find anomalies)    (classify risk)   │
+│   + inject anomalies)                                        │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**Data flow:** the simulator requests a scenario from `/api/simulate` → the generator builds the packet stream and injects the requested anomalies → the analyzer inspects sequence numbers and integrity flags → the threat detector scores the findings → the API returns packets + analysis + threats as JSON → the frontend renders the packet table, analysis panel, threat panel, and mission question.
+
+---
+
+# 📦 Packet Engine
+
+The engine lives in `packet_engine/` and has three modules:
+
+| Module | Responsibility |
+| --- | --- |
+| `packet_generator.py` | Builds normal packet streams and injects loss / duplicate / reordering / tampering anomalies per scenario |
+| `packet_analyzer.py` | Detects anomalies from sequence numbers and integrity flags; returns a summary + anomaly list |
+| `threat_detector.py` | Rule-based threat classification with severity and risk scoring |
+
+### Packet structure
+
+Each simulated packet is a JSON object:
+
+```json
+{
+  "id": 1,
+  "source": "192.168.1.10",
+  "destination": "192.168.1.20",
+  "source_port": 51234,
+  "destination_port": 443,
+  "protocol": "TCP",
+  "sequence": 1000,
+  "timestamp": 1766000000.0,
+  "size": 842,
+  "integrity": "VALID",
+  "status": "NORMAL"
+}
+```
+
+### Scenarios
+
+| Scenario | What happens | Packet count (for `count: 20`) |
+| --- | --- | --- |
+| `normal` | Clean sequential traffic | 20 |
+| `loss` | One packet removed from the middle | 19 |
+| `duplicate` | One packet duplicated (same sequence number) | 21 |
+| `reordered` | Two packets swap sequence numbers | 20 |
+| `tampered` | One packet's integrity set to `INVALID` | 20 |
+| `mixed` | All four anomalies combined | 20 |
+
+Unknown scenario names safely fall back to `mixed` at the API layer.
+
+---
+
+# 🚨 Anomaly & Threat Detection
+
+**Analyzer** (`analyze_packets`) checks, in order:
+
+1. **Duplicates** — a sequence number seen more than once.
+2. **Packet loss** — sequence numbers missing from the expected range.
+3. **Reordering** — a sequence number lower than the previous one.
+4. **Integrity errors** — packets whose integrity flag is not `VALID`.
+
+It returns `total_packets`, an overall `status` (`NORMAL` / `ANOMALY_DETECTED` / `NO_DATA`), an `anomalies` list, and a `summary` with `packet_loss`, `duplicates`, `reordered`, and `integrity_errors` counts.
+
+**Threat detector** (`detect_threats`) applies rules on top of the analysis:
+
+| Threat | Trigger | Severity | Risk score |
+| --- | --- | --- | --- |
+| `POSSIBLE_TAMPERING` | Integrity errors > 0 | HIGH | 80 |
+| `POSSIBLE_REPLAY_ACTIVITY` | Duplicates > 0 | MEDIUM | 60 |
+| `SUSPICIOUS_PACKET_ORDER` | Reordering detected | MEDIUM | 50 |
+| `SUSPICIOUS_PORT_ACTIVITY` | Traffic to ports 22 / 23 / 445 / 3389 | MEDIUM | 50 |
+| `EXCESSIVE_PACKET_LOSS` | Packet loss ≥ 3 | MEDIUM | 40 |
+
+The overall `risk_score` is the highest individual threat score, mapped to `risk_level` LOW / MEDIUM / HIGH. Note that the generator's normal traffic can include SSH (port 22), so `SUSPICIOUS_PORT_ACTIVITY` may appear even in otherwise clean traffic — a deliberate teaching point that not every alert is an attack.
+
+---
+
+# 🎯 Mission System
+
+Six investigations unlock in order inside the simulator. Completing one unlocks the next immediately, awards XP, and records the answer for accuracy tracking. Progress (XP, completed missions, attempts, correct answers) is saved in `localStorage`, and a mission can only award XP once — replaying after a reload does not farm XP.
+
+| Mission | Investigation | Scenario | XP |
+| --- | --- | --- | --- |
+| 01 | Identify the behaviour in generated traffic | `mixed` (free generation) | 50 |
+| 02 | Packet Loss Investigation | `loss` | 50 |
+| 03 | Duplicate Packet Investigation | `duplicate` | 50 |
+| 04 | Packet Reordering Investigation | `reordered` | 50 |
+| 05 | Packet Tampering Investigation | `tampered` | 50 |
+| 06 | Final Security Challenge — name the primary issue | `mixed` | 100 |
+
+**Levels:** Level 1 Recruit (0 XP) → Level 2 Analyst (50) → Level 3 Defender (100) → Level 4 Threat Hunter (200) → Level 5 Security Specialist (350). Completing all six missions shows the PacketGuard completion panel, and the dashboard reflects XP, completion rate, and mission accuracy (correct answers ÷ total attempts).
+
+---
+
+# 🔌 API Endpoints
+
+### `GET /api/health`
+
+```bash
+curl http://127.0.0.1:5000/api/health
+```
+
+```json
+{
+  "status": "online",
+  "service": "PacketGuard API",
+  "engine": "Python Packet Engine",
+  "analyzer": "ONLINE",
+  "threat_detector": "ONLINE"
+}
+```
+
+### `POST /api/simulate`
+
+Request body (both fields optional):
+
+```bash
+curl -X POST http://127.0.0.1:5000/api/simulate \
+  -H "Content-Type: application/json" \
+  -d '{"count": 20, "scenario": "mixed"}'
+```
+
+- `count` — number of packets, clamped to **1–100** (default 20; non-numeric values fall back to 20).
+- `scenario` — `normal`, `loss`, `duplicate`, `reordered`, `tampered`, or `mixed` (default `mixed`; unknown values fall back to `mixed`).
+
+Response (abbreviated):
+
+```json
+{
+  "success": true,
+  "count": 20,
+  "scenario": "mixed",
+  "packets": [
+    { "id": 1, "source": "192.168.1.10", "destination": "192.168.1.20",
+      "protocol": "TCP", "sequence": 1000, "integrity": "VALID",
+      "status": "NORMAL", "...": "..." }
+  ],
+  "analysis": {
+    "total_packets": 20,
+    "status": "ANOMALY_DETECTED",
+    "anomalies": [ { "type": "DUPLICATE_PACKET", "severity": "MEDIUM", "...": "..." } ],
+    "summary": { "packet_loss": 1, "duplicates": 1, "reordered": 1, "integrity_errors": 1 }
+  },
+  "threats": {
+    "status": "POTENTIAL_THREAT_DETECTED",
+    "risk_level": "HIGH",
+    "risk_score": 80,
+    "threat_count": 4,
+    "threats": [ { "type": "POSSIBLE_TAMPERING", "severity": "HIGH", "risk_score": 80, "...": "..." } ]
+  }
+}
+```
+
+Unknown routes return a JSON `404`: `{ "success": false, "error": "Resource not found" }`.
+
+---
+
+# ⚙️ Installation
+
+**Prerequisites:** Python 3.10+ and Git.
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/soneom14/-PacketGuard.git
+cd -- -PacketGuard
+
+# 2. Create and activate a virtual environment
+python3 -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+
+# 3. Install dependencies (Flask only)
+pip install -r backend/requirements.txt
+```
+
+---
+
+# ▶️ Running the Project
+
+```bash
+python backend/app.py
+```
+
+Then open **http://127.0.0.1:5000** in your browser.
+
+- Login page: `http://127.0.0.1:5000/` (any username/password — local demo login, see Security & Ethical Use)
+- Dashboard: `http://127.0.0.1:5000/dashboard.html`
+- Simulator: `http://127.0.0.1:5000/simulator.html`
+- Health check: `http://127.0.0.1:5000/api/health`
+
+Stop the server with `Ctrl+C`.
+
+---
+
+# 🎮 How to Play
+
+1. **Log in** with any username — it becomes your defender profile name on the dashboard.
+2. **Check the dashboard** for your level, XP, completion rate, mission accuracy, and analytics.
+3. **Enter the simulator** and click **Generate Traffic** to create a live packet stream. Inspect the packet table, the analysis panel, and the threat detection panel.
+4. **Mission 01:** identify the primary behaviour in the traffic (normal, packet loss, tampering, or replay activity).
+5. **Missions 02–05:** each generates a focused scenario — start the investigation, study the sequence numbers and integrity flags, and pick the correct anomaly.
+6. **Mission 06:** the final mixed challenge — multiple anomalies are present; identify the primary security issue (the integrity violation).
+7. Earn XP, level up, and watch your accuracy and completion stats update on the dashboard. Progress is saved automatically in your browser.
+
+---
+
+# 🗂️ Project Structure
+
+```text
+-PacketGuard/
+├── backend/
+│   ├── app.py                  # Flask server: static frontend + JSON API
+│   └── requirements.txt        # Flask dependency
+├── packet_engine/
+│   ├── __init__.py
+│   ├── packet_generator.py     # Traffic simulation + anomaly injection
+│   ├── packet_analyzer.py      # Anomaly detection
+│   └── threat_detector.py      # Rule-based threat classification
+├── frontend/
+│   ├── index.html              # Login page
+│   ├── dashboard.html          # Security dashboard & analytics
+│   ├── simulator.html          # Packet simulator + 6 missions
+│   ├── CSS/
+│   │   └── style.css
+│   └── js/
+│       ├── login.js
+│       ├── dashboard.js
+│       └── simulator.js
+├── tests/
+│   ├── test_packet_engine.py   # Generator / analyzer / detector tests
+│   └── test_api.py             # Flask API tests
+├── LICENSE
+└── README.md
+```
+
+---
+
+# 🛠️ Technology Stack
+
+| Layer | Technology |
+| --- | --- |
+| Backend | Python 3, Flask |
+| Packet engine | Pure Python (standard library only) |
+| Frontend | HTML5, CSS3, vanilla JavaScript |
+| Progress storage | Browser `localStorage` |
+| API | REST / JSON |
+| Tests | Python `unittest` (standard library) |
+
+---
+
+# 🧪 Testing
+
+The test suite uses only the Python standard library (`unittest`). API tests additionally need Flask installed and are skipped automatically without it.
+
+```bash
+# From the project root, with the virtual environment active:
+python -m unittest discover -s tests -v
+```
+
+28 tests cover: packet generation for every scenario, analyzer detection of all four anomalies, threat classification and risk scoring, `/api/health`, `/api/simulate` for every scenario, count clamping, invalid input fallbacks, static page/asset serving, and JSON 404 handling.
+
+---
+
+# 🔧 Configuration
+
+Optional environment variables for the server:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PACKETGUARD_HOST` | `127.0.0.1` | Interface to bind |
+| `PACKETGUARD_PORT` | `5000` | Port to listen on |
+| `PACKETGUARD_DEBUG` | off | Set to `1` / `true` / `yes` to enable Flask debug mode (development only) |
+
+---
+
+# 🗺️ Roadmap & Future Scope
+
+- Real user accounts with hashed passwords and server-side progress storage (database).
+- More anomaly types: port scanning, SYN flood patterns, DNS tunnelling, ARP spoofing.
+- PCAP import so students can analyse real captures in the same UI.
+- Timed missions, hints, and a leaderboard.
+- Charts for traffic volume, protocol mix, and anomaly trends over time.
+- Difficulty levels with larger, noisier packet streams.
+- Exportable investigation reports (PDF/JSON).
+
+---
+
+# 🔐 Security & Ethical Use
+
+PacketGuard is an **educational simulator**. All traffic is generated locally by the packet engine — it never captures, sends, or interferes with real network traffic, and it must not be used to attack or probe systems you do not own or have explicit permission to test.
+
+The login is a local demo gate (any username/password, stored only in your browser's `localStorage`); it is not real authentication and protects nothing. Do not reuse a real password. Flask debug mode is off by default and should only be enabled locally during development.
+
+---
+
+# 👤 Author
+
+**Om Sone** — MIT ADT University, Pune
+
+- GitHub: [github.com/soneom14](https://github.com/soneom14)
+
+---
+
+# 📄 License
+
+Released under the [MIT License](LICENSE).
