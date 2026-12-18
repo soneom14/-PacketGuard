@@ -1,31 +1,75 @@
+<p align="center"><img src="assets/banner.svg" alt="PacketGuard — India's Affordable Cyber-Range for Colleges" width="100%"></p>
+
+<p align="center">
+
 # 🛡️ PacketGuard
 
-## Gamified Cybersecurity & Network Packet Analysis Platform
+### India's Affordable Cyber-Range for Colleges
+### भारत के कॉलेजों के लिए किफायती साइबर-रेंज
 
-### Learn the Traffic • Detect the Anomaly • Defend the Network
+**Learn the Traffic • Detect the Anomaly • Defend the Network**
 
----
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Play%20Now-22c55e?style=for-the-badge)](https://soneom14.github.io/-PacketGuard/)
+[![Tests](https://img.shields.io/badge/Tests-33%2F33%20passing-brightgreen?style=for-the-badge)](#-testing)
+[![SciX](https://img.shields.io/badge/SciX%20India%20Hackathon-Prototype%20Round-blueviolet?style=for-the-badge)](#-changelog)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Hindi English](https://img.shields.io/badge/Hindi%20%2F%20English-हिंदी%20%7C%20EN-orange?style=for-the-badge)](#-packetguard-v3--hackathon-winner-edition)
 
-<p align="center">
-
-<img src="https://img.shields.io/badge/Project-PacketGuard-00BFFF?style=for-the-badge">
-<img src="https://img.shields.io/badge/Domain-Cybersecurity-red?style=for-the-badge">
-<img src="https://img.shields.io/badge/Backend-Python%20%7C%20Flask-blue?style=for-the-badge">
-<img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-orange?style=for-the-badge">
-<img src="https://img.shields.io/badge/Status-Complete%20%2F%20Stable-success?style=for-the-badge">
-<img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge">
-
-</p>
-
-<p align="center">
-
-### ▶️ [**Play the Live Demo**](https://soneom14.github.io/-PacketGuard/)
-
-<a href="https://soneom14.github.io/-PacketGuard/"><img src="https://img.shields.io/badge/Live%20Demo-Play%20Now-22c55e?style=for-the-badge"></a>
+### ▶️ [**Play the Live Demo — no install, 30 seconds**](https://soneom14.github.io/-PacketGuard/)
 
 </p>
 
 > **Live Demo vs Full Version:** The [live demo](https://soneom14.github.io/-PacketGuard/) is **PacketGuard v3 (Hackathon Winner Edition)** — a standalone static JavaScript port of the packet engine with local profiles, real class mode, Live Attack Lab, impact dashboard, Hindi/English toggle, QR join, offline PWA, the full game, Teacher Console, PCAP Lab, AI Mentor, certificates, CTF Event mode and pricing, playable instantly with no install. The full version in this repo runs the Flask backend + Python packet engine locally (see [Installation](#-installation)), where streams are generated and analysed server-side via `/api/simulate`, `/api/analyze` and `/api/attack`.
+
+---
+
+# ⚡ Quick Start (30 seconds)
+
+1. **Open the live demo:** https://soneom14.github.io/-PacketGuard/ — works on phone, shared college PCs, and offline after first load (PWA).
+2. **Create a profile** (student or teacher), play Mission 01, then launch an attack in the **Live Attack Lab** and mitigate it.
+3. **Teachers:** create a class, share the join code / QR, watch real student progress in the Teacher Console, export marks CSV.
+
+**Run the full version locally:**
+
+```bash
+git clone https://github.com/soneom14/-PacketGuard.git
+cd -- -PacketGuard
+python3 -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r backend/requirements.txt
+python backend/app.py   # → http://127.0.0.1:5000
+```
+
+---
+
+# 🏆 Why PacketGuard?
+
+Global cyber ranges bill in USD, assume personal laptops and fast internet, and give teachers no class analytics. PacketGuard is built for Indian college labs: shared PCs, flaky Wi-Fi, Hindi-speaking students, rupee budgets.
+
+|  | TryHackMe | Hack The Box | **PacketGuard** |
+| --- | --- | --- | --- |
+| Price / student / month | ~₹1,100 | ~₹1,400 | **₹149** |
+| Billing | USD | USD | **INR** |
+| Hindi interface | ❌ | ❌ | **✅ हिंदी / English** |
+| Offline / low-infra labs | ❌ | ❌ | **✅ PWA, shared-PC profiles** |
+| Teacher console + marks export | Limited | Limited | **✅ join codes, CSV** |
+| PCAP analysis lab | Partial | Partial | **✅ upload + graded report** |
+| Campus CTF event | Managed, $$$ | Managed, $$$ | **₹4,999 / day** |
+
+*Competitor prices approximate, Dec 2026, India-focused comparisons. One department of 300 students on PacketGuard College ≈ **₹4.47 lakh / academic year** (300 × ₹149 × 10 months).*
+
+---
+
+# 👀 Inside PacketGuard
+
+> Labelled UI illustrations of the live v3 product (not screenshots) — [open the real thing](https://soneom14.github.io/-PacketGuard/).
+
+<p align="center">
+<img src="assets/attack-lab.svg" alt="Live Attack Lab UI illustration" width="32%">
+<img src="assets/teacher-console.svg" alt="Teacher Console UI illustration" width="32%">
+<img src="assets/impact-dashboard.svg" alt="Impact Dashboard UI illustration" width="32%">
+</p>
+
+**Live Attack Lab** — inject port scans, floods and tampering into an animated packet stream, watch detection alerts fire, mitigate against the clock. **Teacher Console** — real classes via join codes, real progress, marks CSV. **Impact Dashboard** — first-vs-latest accuracy and skill mastery: measurable learning evidence.
 
 ---
 
@@ -37,7 +81,11 @@
 - [Key Features](#-key-features)
 - [PacketGuard v3 — Hackathon Winner Edition](#-packetguard-v3--hackathon-winner-edition)
 - [PacketGuard v2 — Cyber-Range for Colleges](#-packetguard-v2--cyber-range-for-colleges)
+- [Why PacketGuard?](#-why-packetguard)
 - [Pricing](#-pricing)
+- [Changelog](#-changelog)
+- [Honest Limitations](#-honest-limitations)
+- [Free Pilot for Colleges](#-free-pilot-for-colleges)
 - [System Architecture](#️-system-architecture)
 - [Packet Engine](#-packet-engine)
 - [Anomaly & Threat Detection](#-anomaly--threat-detection)
@@ -192,6 +240,8 @@ One department of 300 students on the College plan ≈ **₹4.47 lakh/year** (30
 ---
 
 # 🏗️ System Architecture
+
+<p align="center"><img src="assets/architecture.svg" alt="PacketGuard architecture diagram" width="90%"></p>
 
 ```text
 ┌─────────────────────────────────────────────────────────────┐
@@ -461,6 +511,8 @@ Stop the server with `Ctrl+C`.
 │       ├── login.js
 │       ├── dashboard.js
 │       └── simulator.js
+├── assets/                     # Banner, UI illustrations, architecture diagram
+├── index.html                  # Live v3 static demo (GitHub Pages) + manifest.json, sw.js, icon.svg
 ├── tests/
 │   ├── test_packet_engine.py   # Generator / analyzer / detector tests
 │   └── test_api.py             # Flask API tests
@@ -508,10 +560,41 @@ Optional environment variables for the server:
 
 ---
 
+# 📜 Changelog
+
+| Version | When | What shipped |
+| --- | --- | --- |
+| **v1** | Sep–Dec 2026 | Flask + Python packet engine, 6 gamified missions, XP/levels/accuracy, dashboard, `/api/simulate`, tests, MIT license |
+| **v2** | 18 Dec 2026 | Cyber-range for colleges: Teacher Console, PCAP Lab + `/api/analyze`, AI Mentor/adaptive practice, certificates, CTF Event mode, pricing (₹149/student/month), live GitHub Pages demo |
+| **v3** | 19 Dec 2026 | Hackathon Winner Edition for SciX prototype round: local profiles + PIN, real class mode with join codes, Live Attack Lab + `/api/attack`, impact dashboard, Hindi/English toggle, QR join, offline PWA — **33/33 tests** |
+
+---
+
+# ⚠️ Honest Limitations
+
+- **Profiles and classes are device-local** (browser `localStorage`, same-browser join codes) — cross-device sync with real accounts is the college-plan backend on the roadmap, not shipped yet.
+- **Hindi covers the main UI** (nav, hero, headings, buttons); mission body text is still English.
+- The seeded 30-student class and CTF demo participants are **simulated and labelled as such**; real class mode shows real joined students on that device.
+- All traffic is simulated — PacketGuard never captures or touches a real network.
+
+---
+
+# 🎓 Free Pilot for Colleges
+
+**Teachers / HODs:** run PacketGuard free in one lab session — no setup, no cost, works on shared PCs and offline after first load. Your department gets a participation, accuracy and feedback report; students get hands-on packet-analysis practice and a certificate.
+
+📩 Contact: [GitHub @soneom14](https://github.com/soneom14) · [LinkedIn — Om Sone](https://www.linkedin.com/in/om-sone-ba591a352/)
+
+---
+
 # 🗺️ Roadmap & Future Scope
 
 - ✅ Shipped in v3: local profiles + PIN, real class mode with join codes, Live Attack Lab (+ `/api/attack`), impact dashboard, Hindi/English toggle, QR join, offline PWA.
 - ✅ Shipped in v2: Teacher Console, PCAP import + graded reports, AI Mentor with adaptive difficulty, certificates, timed CTF events with leaderboard, port-scan detection.
+- **Jan 2027:** cloud accounts + cross-device sync backend.
+- **Jan–Feb 2027:** free college pilot(s), publish measured learning outcomes.
+- **Feb–Mar 2027:** campus CTF events / workshops (₹4,999/day).
+- **Next academic year:** paid College plan (₹149/student/month) with INR billing.
 - Real user accounts with hashed passwords and server-side progress storage (database) for multi-class deployments.
 - More anomaly types: SYN flood patterns, DNS tunnelling, ARP spoofing, beaconing.
 - Live multiplayer CTF rooms (WebSockets) and inter-college leagues.

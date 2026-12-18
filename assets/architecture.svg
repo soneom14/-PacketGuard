@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="1000" height="560" fill="#04121f"/>
+<text x="500" y="48" text-anchor="middle" font-family="Arial" font-size="32" font-weight="bold" fill="#fff">PacketGuard Architecture</text>
+<g font-family="Arial" font-size="20" fill="#e2e8f0" text-anchor="middle">
+<rect x="60" y="90" width="260" height="110" rx="14" fill="#0b2239" stroke="#22d3ee"/><text x="190" y="135">Static Web App</text><text x="190" y="165" font-size="16" fill="#7dd3fc">Game • Attack Lab • PCAP</text><text x="190" y="188" font-size="16" fill="#7dd3fc">Teacher • Impact • Hindi</text>
+<rect x="370" y="90" width="260" height="110" rx="14" fill="#0b2239" stroke="#34d399"/><text x="500" y="135">Flask API</text><text x="500" y="165" font-size="16" fill="#a7f3d0">/api/simulate  /api/analyze</text><text x="500" y="188" font-size="16" fill="#a7f3d0">/api/attack  /api/health</text>
+<rect x="680" y="90" width="260" height="110" rx="14" fill="#0b2239" stroke="#fbbf24"/><text x="810" y="135">localStorage</text><text x="810" y="165" font-size="16" fill="#fde68a">Profiles • Classes • XP</text><text x="810" y="188" font-size="16" fill="#fde68a">device-local by design</text>
+<path d="M320 145 H370 M630 145 H680" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<rect x="60" y="300" width="260" height="110" rx="14" fill="#0b2239" stroke="#22d3ee"/><text x="190" y="345">packet_generator</text><text x="190" y="378" font-size="16" fill="#7dd3fc">traffic + anomaly injection</text>
+<rect x="370" y="300" width="260" height="110" rx="14" fill="#0b2239" stroke="#22d3ee"/><text x="500" y="345">packet_analyzer</text><text x="500" y="378" font-size="16" fill="#7dd3fc">loss • duplicate • reorder</text>
+<rect x="680" y="300" width="260" height="110" rx="14" fill="#0b2239" stroke="#f87171"/><text x="810" y="345">threat_detector</text><text x="810" y="378" font-size="16" fill="#fca5a5">rules • severity • risk score</text>
+<path d="M320 355 H370 M630 355 H680" stroke="#94a3b8" stroke-width="3"/>
+<path d="M500 200 V300" stroke="#94a3b8" stroke-width="3"/>
+<text x="500" y="475" font-size="18" fill="#cbd5e1">Python packet engine (stdlib only)  •  33 automated tests  •  GitHub Pages live demo + Flask full version</text>
+<text x="500" y="510" font-size="15" fill="#94a3b8">Architecture diagram</text></g></svg>

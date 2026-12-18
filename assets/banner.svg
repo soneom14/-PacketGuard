@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04121f"/><stop offset=".6" stop-color="#062a44"/><stop offset="1" stop-color="#0a3d5c"/></linearGradient></defs>
+<rect width="1200" height="360" fill="url(#g)"/>
+<g stroke="#22d3ee" stroke-opacity=".25"><path d="M0 300 L300 220 L560 270 L860 180 L1200 230" fill="none"/><path d="M0 90 L260 140 L540 80 L880 130 L1200 70" fill="none"/></g>
+<g fill="#22d3ee"><circle cx="300" cy="220" r="5"/><circle cx="560" cy="270" r="5"/><circle cx="860" cy="180" r="5"/><circle cx="540" cy="80" r="4"/><circle cx="880" cy="130" r="4"/></g>
+<path d="M110 70 L170 95 V160 C170 215 145 245 110 262 C75 245 50 215 50 160 V95 Z" fill="none" stroke="#22d3ee" stroke-width="7"/>
+<path d="M82 162 l20 20 l38-44" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round"/>
+<text x="215" y="145" font-family="Arial,sans-serif" font-size="72" font-weight="bold" fill="#ffffff">PacketGuard</text>
+<text x="218" y="195" font-family="Arial,sans-serif" font-size="30" fill="#7dd3fc">India's Affordable Cyber-Range for Colleges</text>
+<text x="218" y="240" font-family="Arial,sans-serif" font-size="26" fill="#a7f3d0">भारत के कॉलेजों के लिए किफायती साइबर-रेंज</text>
+<text x="218" y="290" font-family="Arial,sans-serif" font-size="22" fill="#cbd5e1">Learn the Traffic  •  Detect the Anomaly  •  Defend the Network</text>
+</svg>
