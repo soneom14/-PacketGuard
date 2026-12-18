@@ -25,7 +25,7 @@
 
 </p>
 
-> **Live Demo vs Full Version:** The [live demo](https://soneom14.github.io/-PacketGuard/) is a standalone static JavaScript port of the packet engine — login, dashboard, all 6 missions, XP/levels/accuracy, playable instantly in the browser with no install. The full version in this repo runs the Flask backend + Python packet engine locally (see [Installation](#-installation)), where streams are generated and analysed server-side via `/api/simulate`.
+> **Live Demo vs Full Version:** The [live demo](https://soneom14.github.io/-PacketGuard/) is **PacketGuard v2** — a standalone static JavaScript port of the packet engine with the full game, Teacher Console, PCAP Lab, AI Mentor, certificates, CTF Event mode and pricing, playable instantly with no install. The full version in this repo runs the Flask backend + Python packet engine locally (see [Installation](#-installation)), where streams are generated and analysed server-side via `/api/simulate` and `/api/analyze`.
 
 ---
 
@@ -35,6 +35,8 @@
 - [Problem Statement](#-problem-statement)
 - [Proposed Solution](#-proposed-solution)
 - [Key Features](#-key-features)
+- [PacketGuard v2 — Cyber-Range for Colleges](#-packetguard-v2--cyber-range-for-colleges)
+- [Pricing](#-pricing)
 - [System Architecture](#️-system-architecture)
 - [Packet Engine](#-packet-engine)
 - [Anomaly & Threat Detection](#-anomaly--threat-detection)
@@ -140,8 +142,35 @@ Everything runs locally with a single Flask server — no database, no external 
 - **Mission accuracy tracking** — every answer (right or wrong, across all six missions) is recorded and shown on the dashboard.
 - **Security dashboard** — profile, level progress, completion rate, mission accuracy, investigations, and anomalies detected, all read from saved progress.
 - **REST API** — `GET /api/health` and `POST /api/simulate` with input validation and count clamping (1–100 packets).
-- **Automated tests** — 28 stdlib `unittest` tests covering the generator, analyzer, threat detector, and API.
+- **Automated tests** — 31 stdlib `unittest` tests covering the generator, analyzer, threat detector, and API.
 - **Zero-build frontend** — plain HTML/CSS/JavaScript served directly by Flask.
+
+---
+
+# 🚀 PacketGuard v2 — Cyber-Range for Colleges
+
+PacketGuard v2 reframes the project from a student game into **India's affordable cyber-range for colleges**: gamified SOC training students actually finish, plus the analytics teachers actually need. Everything below is playable right now in the [live demo](https://soneom14.github.io/-PacketGuard/) — no install, works on college Wi-Fi and shared PCs.
+
+- **👩‍🏫 Teacher Console** — class leaderboard, per-student drill-down (XP, level, missions, accuracy, AI mentor note), mission-set assignments that appear on the student dashboard, and one-click **marks CSV export** for lab records. The demo ships with a clearly-labelled seeded demo class of 30 students.
+- **🔬 PCAP Investigation Lab** — upload a real `.pcap` capture (parsed client-side: global header, packet records, Ethernet/IPv4/TCP/UDP headers, ports, sequence numbers, SYN flags) or a `.txt`/`.csv` packet export, or use built-in sample captures. The analyser flags **packet loss, duplicates, reordering, tampering and port scans** and produces a graded report (health score, grade A–F, risk level). Nothing leaves the browser. The same analysis is available server-side via `POST /api/analyze`.
+- **🤖 AI Mentor** — a rule-based tutor (no external API) that explains the reasoning after every answer, gives targeted hints on wrong answers, **adapts difficulty to your accuracy** (Guided / Standard / Hard stream lengths), and generates **unlimited practice missions** beyond the 6 story missions — including clean-traffic rounds that teach when *not* to alert.
+- **🎓 Certificates** — completing all 6 missions generates a downloadable PNG certificate (canvas-rendered) with name, XP, level, accuracy, date and a verification code, plus a LinkedIn share link.
+- **🏴 CTF Event Mode** — host a timed campus CTF in one click: join code, 5 timed challenges with speed bonuses, live leaderboard, and scoreboard CSV export for prizes/lab marks. (Demo participants are simulated and labelled as such.)
+- **Port-scan detection** added to the threat detector (`PORT_SCAN`, HIGH severity) in both the JS demo and the Python engine.
+
+---
+
+# 💰 Pricing
+
+Global platforms bill in USD at roughly ₹1,100–1,400 per student per month, and managed college CTF events start around $2,750–$5,000 a day. PacketGuard is priced for Indian lab budgets, in rupees:
+
+| Plan | Price | Includes |
+| --- | --- | --- |
+| 🎓 Student | **Free** | 6 story missions, unlimited AI practice, PCAP Lab samples, certificate |
+| 🏫 College | **₹149 / student / month** | Teacher Console, assignments, marks export, PCAP Lab for lab periods, verifiable certificates, INR billing |
+| 🏴 CTF Event | **₹4,999 / event day** | Host mode, join codes, timed challenges, live leaderboard, scoreboard export (up to 500 participants) |
+
+One department of 300 students on the College plan ≈ **₹4.47 lakh/year** (300 × ₹149 × 10 months) — at a price a lab budget can actually approve.
 
 ---
 
@@ -325,6 +354,22 @@ Response (abbreviated):
 }
 ```
 
+### `POST /api/analyze` (v2)
+
+Analyse an uploaded/exported packet capture server-side. Accepts demo/PCAP-export field aliases (`seq`/`sequence`, `proto`/`protocol` including `"TCP/3389"`, `size`/`length`, `checksum`/`integrity`), up to 1000 packets:
+
+```bash
+curl -X POST http://127.0.0.1:5000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"packets":[
+        {"seq":101,"proto":"TCP","size":512,"checksum":"OK"},
+        {"seq":102,"proto":"TCP","size":512,"checksum":"OK"},
+        {"seq":102,"proto":"TCP","size":512,"checksum":"OK"},
+        {"seq":104,"proto":"TCP","size":512,"checksum":"FAIL"}]}'
+```
+
+Returns normalized `packets`, `analysis` (summary + anomalies), `threats` (including `PORT_SCAN` detection), and a graded `report` (`score`, `grade`, `findings`, `risk_level`). Empty or oversized captures return `400`.
+
 Unknown routes return a JSON `404`: `{ "success": false, "error": "Resource not found" }`.
 
 ---
@@ -430,7 +475,7 @@ The test suite uses only the Python standard library (`unittest`). API tests add
 python -m unittest discover -s tests -v
 ```
 
-28 tests cover: packet generation for every scenario, analyzer detection of all four anomalies, threat classification and risk scoring, `/api/health`, `/api/simulate` for every scenario, count clamping, invalid input fallbacks, static page/asset serving, and JSON 404 handling.
+31 tests cover: packet generation for every scenario, analyzer detection of all four anomalies, threat classification and risk scoring, `/api/health`, `/api/simulate` for every scenario, `/api/analyze` capture analysis (aliases, port-scan detection, validation), count clamping, invalid input fallbacks, static page/asset serving, and JSON 404 handling.
 
 ---
 
@@ -448,13 +493,12 @@ Optional environment variables for the server:
 
 # 🗺️ Roadmap & Future Scope
 
-- Real user accounts with hashed passwords and server-side progress storage (database).
-- More anomaly types: port scanning, SYN flood patterns, DNS tunnelling, ARP spoofing.
-- PCAP import so students can analyse real captures in the same UI.
-- Timed missions, hints, and a leaderboard.
+- ✅ Shipped in v2: Teacher Console, PCAP import + graded reports, AI Mentor with adaptive difficulty, certificates, timed CTF events with leaderboard, port-scan detection.
+- Real user accounts with hashed passwords and server-side progress storage (database) for multi-class deployments.
+- More anomaly types: SYN flood patterns, DNS tunnelling, ARP spoofing, beaconing.
+- Live multiplayer CTF rooms (WebSockets) and inter-college leagues.
 - Charts for traffic volume, protocol mix, and anomaly trends over time.
-- Difficulty levels with larger, noisier packet streams.
-- Exportable investigation reports (PDF/JSON).
+- Exportable investigation reports (PDF/JSON) and LMS integration (marks sync).
 
 ---
 

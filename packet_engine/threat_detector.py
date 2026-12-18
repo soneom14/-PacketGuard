@@ -119,6 +119,40 @@ def detect_threats(
         })
 
     # -------------------------------------------------
+    # 6. Port Scan Detection (v2)
+    # -------------------------------------------------
+
+    ports_by_source = {}
+    probes_by_source = {}
+    for packet in packets:
+        port = packet.get("destination_port")
+        if isinstance(port, int):
+            source = packet.get("source", "capture")
+            ports_by_source.setdefault(source, set()).add(port)
+            # Scan probes are tiny (SYN-sized); normal data
+            # packets touching many ports are not a scan.
+            if (packet.get("size") or 0) <= 128:
+                probes_by_source[source] = (
+                    probes_by_source.get(source, 0) + 1
+                )
+
+    scan_ports = []
+    for source, ports in ports_by_source.items():
+        if len(ports) >= 5 and probes_by_source.get(source, 0) >= 5:
+            scan_ports.extend(sorted(ports))
+
+    if scan_ports:
+        threats.append({
+            "type": "PORT_SCAN",
+            "severity": "HIGH",
+            "risk_score": 75,
+            "description":
+                "One source probed many destination ports, "
+                "consistent with reconnaissance scanning.",
+            "ports": sorted(set(scan_ports))
+        })
+
+    # -------------------------------------------------
     # Overall Risk
     # -------------------------------------------------
 

@@ -3,18 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🛡️ PacketGuard — Live Demo</title>
-<meta name="description" content="PacketGuard: gamified cybersecurity & network packet analysis. Learn the Traffic • Detect the Anomaly • Defend the Network. Built by Om Sone.">
+<title>🛡️ PacketGuard v2 — India's Affordable Cyber-Range for Colleges</title>
+<meta name="description" content="PacketGuard v2: gamified SOC training, teacher console, PCAP investigation, AI mentor, certificates and CTF events. Learn the Traffic • Detect the Anomaly • Defend the Network. Built by Om Sone.">
 <style>
 :root{--bg:#070b16;--panel:#0d1526;--panel2:#0a1120;--line:#1c2b4a;--txt:#e6f1ff;--mut:#94a3b8;--acc:#38bdf8;--acc2:#0284c7;--grn:#4ade80;--red:#f87171;--amb:#fbbf24}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:radial-gradient(1000px 500px at 50% -10%,#12305e 0%,var(--bg) 55%);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding:20px 14px 40px}
-.wrap{max-width:860px;margin:0 auto}
-header{text-align:center;margin:14px 0 18px}
+.wrap{max-width:980px;margin:0 auto}
+header{text-align:center;margin:14px 0 14px}
 header h1{font-size:clamp(28px,6vw,44px);letter-spacing:1px}
 header h1 span{color:var(--acc)}
 .tag{color:var(--acc);font-size:clamp(12px,2.6vw,15px);margin-top:4px}
-.live{display:inline-block;margin-top:10px;background:#052e16;color:var(--grn);border:1px solid #166534;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.live{display:inline-block;margin:10px 4px 0;background:#052e16;color:var(--grn);border:1px solid #166534;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.live.v2{background:#2e1065;color:#c4b5fd;border-color:#6d28d9}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+nav button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mut);cursor:pointer;font-weight:700;font-size:13px}
+nav button.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .stats{display:flex;gap:8px;flex-wrap:wrap}
 .stat{flex:1;min-width:74px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
@@ -23,7 +27,8 @@ header h1 span{color:var(--acc)}
 .bar{height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .5s}
 .missions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-@media(max-width:560px){.missions{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:700px){.missions,.grid3{grid-template-columns:1fr}}
 .m{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;color:var(--txt);cursor:pointer;width:100%;transition:.15s}
 .m:hover:not(:disabled){border-color:var(--acc);transform:translateY(-1px)}
 .m:disabled{opacity:.42;cursor:not-allowed}
@@ -32,24 +37,35 @@ header h1 span{color:var(--acc)}
 .m span{font-size:12px;color:var(--mut)}
 .m .xp{float:right;color:var(--amb);font-weight:700;font-size:12px}
 label{font-size:12px;color:var(--mut)}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:#fff;margin:8px 0 12px;font-size:15px}
-.btn{padding:11px 18px;border-radius:10px;border:0;background:var(--acc2);color:#fff;cursor:pointer;font-weight:700;font-size:14px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:#fff;margin:8px 0 12px;font-size:15px}
+input[type=file]{font-size:13px}
+.btn{padding:11px 18px;border-radius:10px;border:0;background:var(--acc2);color:#fff;cursor:pointer;font-weight:700;font-size:14px;display:inline-block;text-decoration:none}
 .btn:hover{background:#0369a1}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.btn.grn{background:#15803d}.btn.purp{background:#6d28d9}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 th{color:var(--acc);text-align:left}
 td,th{border-bottom:1px solid var(--line);padding:6px 4px}
 tr.row{opacity:0;animation:slide .35s forwards}
+tr.clickable{cursor:pointer}tr.clickable:hover td{background:#0d1b33}
 @keyframes slide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .ok{color:var(--grn)} .bad{color:var(--red);font-weight:700} .warn{color:var(--amb);font-weight:700}
 .opt{display:block;width:100%;margin:8px 0;padding:12px;border-radius:10px;border:1px solid #2563eb;background:#0d1b33;color:var(--txt);cursor:pointer;text-align:left;font-size:14px}
 .opt:hover{background:#12305e}
 .feed{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.55;margin-top:14px}
-.feed.good{border-color:#22c55e}.feed.badf{border-color:#ef4444}
-h2{font-size:20px;margin-bottom:4px} .sub{color:var(--mut);font-size:13px}
+.feed.good{border-color:#22c55e}.feed.badf{border-color:#ef4444}.feed.mentor{border-color:#6d28d9;background:#150b2e}
+h2{font-size:20px;margin-bottom:4px}h3{font-size:16px;margin:14px 0 4px}.sub{color:var(--mut);font-size:13px;line-height:1.55}
 footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px;line-height:1.7}
 a{color:var(--acc)}
-.hidden{display:none}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line);color:var(--mut)}
+.pill.demo{color:var(--amb);border-color:#92400e;background:#2a1a05}
+.price{font-size:30px;font-weight:800;color:var(--acc)}
+.price small{font-size:12px;color:var(--mut);font-weight:400}
+ul.tick{list-style:none;margin:10px 0;font-size:13.5px;line-height:1.9}
+ul.tick li:before{content:"✓ ";color:var(--grn);font-weight:700}
+.bigcode{font-family:ui-monospace,monospace;font-size:clamp(22px,6vw,34px);letter-spacing:4px;color:var(--amb);text-align:center;padding:12px;border:1px dashed #92400e;border-radius:12px;background:#1a1205}
+.scrollx{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -57,62 +73,86 @@ a{color:var(--acc)}
 <header>
   <h1>🛡️ PACKET<span>GUARD</span></h1>
   <div class="tag">Learn the Traffic • Detect the Anomaly • Defend the Network</div>
-  <div class="live">● LIVE PLAYABLE DEMO</div>
+  <div><span class="live">● LIVE PLAYABLE DEMO</span><span class="live v2">v2 · TEACHER CONSOLE · PCAP · AI MENTOR · CTF</span></div>
+  <p class="sub" style="margin-top:10px">India's affordable cyber-range for colleges — gamified SOC training students actually finish, analytics teachers actually use.</p>
 </header>
+<nav id="nav"></nav>
 <div id="app"></div>
 <footer>
   Built by <b>Om Sone</b> · MIT ADT University, Pune<br>
-  This demo is a static JavaScript port of the packet engine. The full version runs a Flask backend + Python packet engine locally —
-  <a href="https://github.com/soneom14/-PacketGuard" target="_blank" rel="noopener">view the code on GitHub</a>.
+  Static JS port of the packet engine — the full version runs a Flask backend + Python packet engine
+  (<code>POST /api/simulate</code>, <code>POST /api/analyze</code>) locally.
+  <a href="https://github.com/soneom14/-PacketGuard" target="_blank" rel="noopener">View the code on GitHub</a>.
 </footer>
 </div>
 <script>
 "use strict";
+/* ================= PacketGuard v2 ================= */
 const MISSIONS=[
  {n:"01 · Threat Identification",d:"Spot the suspicious traffic pattern",xp:50,sc:"threat",
   brief:"A stream just hit the sensor. Analyse the destinations and identify the threat.",
   q:"Which security issue is present in this stream?",
   opts:["Port scan — one source probing many ports","Normal backup traffic","A duplicated packet"],a:0,
-  why:"One source sending tiny SYN probes to many different ports (22, 80, 443, 3389…) is reconnaissance — a port scan."},
+  hint:"Look at the PROTOCOL column: how many different destination ports, and how big are the packets?",
+  why:"One source sending tiny SYN probes to many different ports (22, 80, 443, 3389…) is reconnaissance — a port scan. Real data transfers use one port with large packets; scans use many ports with 64-byte probes."},
  {n:"02 · Packet Loss Investigation",d:"Find the missing sequence number",xp:50,sc:"loss",
   brief:"A file transfer stream was captured. Check the sequence numbers carefully.",
   q:"What happened in this stream?",
   opts:["A packet was duplicated","A packet was lost in transit","A packet was tampered with"],a:1,
-  why:"The sequence numbers jump over one value — that packet never arrived. Classic packet loss."},
+  hint:"Read the SEQ column top to bottom and count: is every number in the range present exactly once?",
+  why:"The sequence numbers jump over one value — that packet never arrived. Classic packet loss: in TCP the receiver would request a retransmission of exactly that sequence."},
  {n:"03 · Duplicate Packet Investigation",d:"Same packet, delivered twice",xp:50,sc:"dup",
   brief:"The receiver reported redundant data. Inspect the stream.",
   q:"What anomaly do you see?",
   opts:["Packet reordering","Duplicate packet","Packet loss"],a:1,
-  why:"The same sequence number arrives twice with an identical checksum — a duplicate delivery."},
+  hint:"Scan for a SEQ value you have already seen. Duplicates keep the same checksum too.",
+  why:"The same sequence number arrives twice with an identical checksum — a duplicate delivery, often from retransmission or a replay attempt."},
  {n:"04 · Packet Reordering Investigation",d:"Packets arriving out of order",xp:50,sc:"reorder",
   brief:"Latency jitter is suspected on this link. Verify from the capture.",
   q:"What anomaly do you see?",
   opts:["Packets arrived out of order","Packet tampering","Port scan"],a:0,
-  why:"A higher sequence number arrives before a lower one — the stream was reordered in transit."},
+  hint:"Check whether SEQ strictly increases. One inversion is the tell.",
+  why:"A higher sequence number arrives before a lower one — the stream was reordered in transit, typical of jitter or multipath routing. TCP buffers and re-sequences these."},
  {n:"05 · Packet Tampering Investigation",d:"Integrity check failure",xp:50,sc:"tamper",
   brief:"One packet looks wrong. Analyse the integrity (checksum) information.",
   q:"What happened to the flagged packet?",
   opts:["It was lost","Its payload was modified — checksum mismatch","It was duplicated"],a:1,
-  why:"Checksum FAIL means the payload no longer matches its integrity value — it was modified in transit."},
+  hint:"The SEQ column is clean here. Look at CHECKSUM instead.",
+  why:"Checksum FAIL means the payload no longer matches its integrity value — it was modified in transit. This is the highest-severity anomaly in PacketGuard: possible man-in-the-middle tampering."},
  {n:"06 · Final Security Challenge",d:"Multiple anomalies, one stream",xp:100,sc:"mixed",
   brief:"Final investigation: this stream contains several problems at once.",
   q:"What is the correct assessment of this stream?",
   opts:["Everything is normal","Multiple anomalies: loss + duplicate + tampering","Only a slow network"],a:1,
-  why:"A missing sequence, a repeated sequence, and a checksum failure together — a full multi-anomaly incident."}
+  hint:"Check all three: missing SEQ? repeated SEQ? checksum FAIL? Count how many apply.",
+  why:"A missing sequence, a repeated sequence, and a checksum failure together — a full multi-anomaly incident. Real SOC work looks like this: several weak signals, one incident."}
 ];
+const SCENARIOS={
+ threat:{label:"Port scan",q:"Which security issue is present?",opts:["Port scan — one source probing many ports","Normal backup traffic","A duplicated packet"],a:0,hint:"Many destination ports + tiny SYN packets = reconnaissance.",why:"Tiny probes across many ports from one source = port scan."},
+ loss:{label:"Packet loss",q:"What happened in this stream?",opts:["A packet was duplicated","A packet was lost in transit","A packet was tampered with"],a:1,hint:"Count the SEQ range — one number is missing.",why:"A sequence number in the range never arrived — packet loss."},
+ dup:{label:"Duplicate packet",q:"What anomaly do you see?",opts:["Packet reordering","Duplicate packet","Packet loss"],a:1,hint:"One SEQ value appears twice.",why:"Same sequence + same checksum twice — duplicate delivery."},
+ reorder:{label:"Packet reordering",q:"What anomaly do you see?",opts:["Packets arrived out of order","Packet tampering","Port scan"],a:0,hint:"SEQ does not strictly increase.",why:"A higher SEQ arrived before a lower one — reordering."},
+ tamper:{label:"Packet tampering",q:"What happened to the flagged packet?",opts:["It was lost","Its payload was modified — checksum mismatch","It was duplicated"],a:1,hint:"Check the CHECKSUM column.",why:"Checksum FAIL = payload modified in transit."},
+ mixed:{label:"Mixed incident",q:"What is the correct assessment?",opts:["Everything is normal","Multiple anomalies: loss + duplicate + tampering","Only a slow network"],a:1,hint:"Missing SEQ + repeated SEQ + FAIL — count them.",why:"Loss + duplicate + integrity failure in one stream."},
+ normal:{label:"Clean traffic",q:"What is the correct assessment?",opts:["Multiple anomalies present","Clean stream — no anomaly","Port scan in progress"],a:1,hint:"Verify SEQ continuity, uniqueness and checksums before alarming.",why:"Sequential, unique, checksums OK — clean traffic. Knowing when NOT to alert is a SOC skill."}
+};
 const KEY="packetguardDemoV1";
+function fresh(){return{screen:"login",view:"game",name:"",xp:0,unlocked:1,done:[],att:0,cor:0,cur:-1,msg:"",msgCls:"",stream:null,
+ practice:null,practiceDone:0,showHint:false,assigned:"All 6 missions",teacherSel:null,pcap:null,ctf:null}}
 let S=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
-function fresh(){return{screen:"login",name:"",xp:0,unlocked:1,done:[],att:0,cor:0,cur:-1,msg:"",msgCls:"",stream:null}}
-function save(){localStorage.setItem(KEY,JSON.stringify(S));render()}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s?Object.assign(fresh(),s):fresh()}catch(e){return fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function level(xp){return xp>=350?5:xp>=200?4:xp>=100?3:xp>=50?2:1}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
-// --- JS port of the Python packet engine ---
-function genStream(sc){
-  const base=rnd(100,900), count=8;
-  let pk=[];for(let i=0;i<count;i++)pk.push({seq:base+i,proto:i%3===2?"UDP":"TCP",size:rnd(256,1400),sum:"OK"});
-  const at=rnd(2,count-3);
-  if(sc==="threat"){const ports=[22,80,443,3389,8080,21,25,53];return ports.map((p,i)=>({seq:base+i,proto:"TCP/"+p,size:64,sum:"SYN"}))}
+function accuracy(){return S.att?Math.round(S.cor/S.att*100):100}
+function difficulty(){const a=accuracy();if(S.att>=4&&a>=85)return{name:"Hard",count:12};if(S.att>=3&&a<55)return{name:"Guided",count:6};return{name:"Standard",count:8}}
+/* --- JS port of the Python packet engine --- */
+function genStream(sc,count){
+  count=count||difficulty().count;
+  const base=rnd(100,900);
+  let pk=[];for(let i=0;i<count;i++)pk.push({seq:base+i,proto:i%3===2?"UDP":"TCP",size:rnd(256,1400),sum:"OK",src:"192.168.1.10"});
+  const at=rnd(2,Math.max(2,count-3));
+  if(sc==="threat"){const ports=[22,80,443,3389,8080,21,25,53,23,445,3306,5900];return ports.slice(0,Math.max(6,count)).map((p,i)=>({seq:base+i,proto:"TCP/"+p,size:64,sum:"SYN",src:"10.0.0.9"}))}
   if(sc==="loss")pk.splice(at,1);
   if(sc==="dup")pk.splice(at,0,{...pk[at]});
   if(sc==="reorder"){const t=pk[at];pk[at]=pk[at+1];pk[at+1]=t}
@@ -120,66 +160,492 @@ function genStream(sc){
   if(sc==="mixed"){const m=rnd(1,3);pk[m]={...pk[m],sum:"FAIL"};pk.splice(m+2,0,{...pk[m+1]});pk.splice(pk.length-2,1)}
   return pk;
 }
+/* --- Capture analyser (mirrors packet_analyzer + threat_detector) --- */
+function analysePackets(pk){
+  const seqs=pk.map(p=>p.seq).filter(v=>typeof v==="number");
+  const seen={},dups=new Set();seqs.forEach(s=>{if(seen[s])dups.add(s);seen[s]=1});
+  let missing=[];if(seqs.length){const u=[...new Set(seqs)].sort((a,b)=>a-b);
+    for(let s=u[0];s<=u[u.length-1];s++)if(!seen[s])missing.push(s)}
+  let reordered=0;for(let i=1;i<seqs.length;i++)if(seqs[i]<seqs[i-1]){reordered=1;break}
+  const tamper=pk.filter(p=>String(p.sum).toUpperCase()==="FAIL"||String(p.sum).toUpperCase()==="INVALID").length;
+  const portsBySrc={};pk.forEach(p=>{const m=/\/(\d+)$/.exec(p.proto||"");const port=p.port||(m?+m[1]:null);
+    if(port){(portsBySrc[p.src||"capture"]=portsBySrc[p.src||"capture"]||new Set()).add(port)}});
+  let scanPorts=[];Object.values(portsBySrc).forEach(set=>{if(set.size>=5)scanPorts=scanPorts.concat([...set])});
+  const findings=[];
+  if(missing.length)findings.push({type:"PACKET_LOSS",sev:"MEDIUM",detail:"Missing sequence(s): "+missing.slice(0,12).join(", ")});
+  if(dups.size)findings.push({type:"DUPLICATE_PACKET",sev:"MEDIUM",detail:"Repeated sequence(s): "+[...dups].join(", ")+" — possible replay activity"});
+  if(reordered)findings.push({type:"PACKET_REORDERING",sev:"MEDIUM",detail:"Sequences arrive out of order"});
+  if(tamper)findings.push({type:"INTEGRITY_ERROR / POSSIBLE_TAMPERING",sev:"HIGH",detail:tamper+" packet(s) failed checksum verification"});
+  if(scanPorts.length)findings.push({type:"PORT_SCAN",sev:"HIGH",detail:"One source probed ports: "+[...new Set(scanPorts)].sort((a,b)=>a-b).join(", ")});
+  const risk=findings.some(f=>f.sev==="HIGH")?"HIGH":findings.length?"MEDIUM":"LOW";
+  const score=Math.max(0,100-findings.length*18-(risk==="HIGH"?16:risk==="MEDIUM"?8:0));
+  const grade=score>=90?"A":score>=75?"B":score>=60?"C":score>=45?"D":"F";
+  return{total:pk.length,bytes:pk.reduce((a,p)=>a+(p.size||0),0),
+    summary:{packet_loss:missing.length,duplicates:dups.size,reordered:reordered,integrity_errors:tamper,port_scan:scanPorts.length?1:0},
+    findings,risk,score,grade};
+}
+function streamTable(rows){
+  return `<div class="scrollx"><table><tr><th>SEQ</th><th>PROTOCOL</th><th>SIZE</th><th>CHECKSUM</th></tr>
+  ${rows.map((r,i)=>`<tr class="row" style="animation-delay:${Math.min(i,20)*0.05}s"><td>${r.seq}</td><td>${esc(r.proto)}</td><td>${r.size} B</td><td class="${r.sum==="OK"?"ok":r.sum==="SYN"?"warn":"bad"}">${esc(r.sum)}</td></tr>`).join("")}</table></div>`;
+}
 function statsHTML(){
-  const acc=S.att?Math.round(S.cor/S.att*100):100;
   return `<div class="stats">
    <div class="stat"><b>${S.xp}</b><span>XP</span></div>
    <div class="stat"><b>${level(S.xp)}</b><span>Level</span></div>
    <div class="stat"><b>${S.done.length}/6</b><span>Missions</span></div>
-   <div class="stat"><b>${acc}%</b><span>Accuracy</span></div></div>
+   <div class="stat"><b>${accuracy()}%</b><span>Accuracy</span></div>
+   <div class="stat"><b>${difficulty().name}</b><span>AI Difficulty</span></div></div>
    <div class="bar"><i style="width:${S.done.length/6*100}%"></i></div>`;
 }
+const VIEWS=[["game","🎮 Game"],["teacher","👩‍🏫 Teacher Console"],["pcap","🔬 PCAP Lab"],["ctf","🏴 CTF Event"],["pricing","💰 Pricing"]];
+function renderNav(){
+  document.getElementById("nav").innerHTML=VIEWS.map(([v,l])=>
+   `<button class="${S.view===v?"on":""}" onclick="setView('${v}')">${l}</button>`).join("");
+}
+window.setView=function(v){S.view=v;save()};
 function render(){
+  renderNav();
   const el=document.getElementById("app");
+  if(S.view==="teacher")return renderTeacher(el);
+  if(S.view==="pcap")return renderPcap(el);
+  if(S.view==="ctf")return renderCtf(el);
+  if(S.view==="pricing")return renderPricing(el);
+  return renderGame(el);
+}
+/* ================= GAME + AI MENTOR ================= */
+function mentorFeed(){
+  if(!S.msg)return "";
+  return `<div class="feed ${S.msgCls}">${S.msg}</div>`;
+}
+function renderGame(el){
   if(S.screen==="login"){
     el.innerHTML=`<div class="card"><h2>🔐 Defender Login</h2>
     <p class="sub">Enter your username to enter the PacketGuard security lab. Progress saves in your browser.</p>
-    <label>Username</label><input id="nm" placeholder="Enter your username" value="${(S.name||"").replace(/"/g,"&quot;")}" maxlength="24">
+    <label>Username</label><input id="nm" placeholder="Enter your username" value="${esc(S.name)}" maxlength="24">
     <button class="btn" onclick="login()">Enter Security Lab →</button>
-    <div class="feed">🎯 <b>How to play:</b> 6 missions unlock one by one. Each mission, the packet engine generates a stream with a hidden anomaly — read the sequence numbers, protocols and checksums, then identify what happened. Correct answers earn XP and unlock the next mission; wrong answers drop your accuracy.</div></div>`;
+    <div class="feed">🎯 <b>How to play:</b> 6 story missions unlock one by one, then unlimited AI-generated practice. Each mission the packet engine generates a stream with a hidden anomaly — read sequence numbers, protocols and checksums, then identify what happened. The <b>AI Mentor</b> explains every answer, hints when you're stuck, and adapts difficulty to your accuracy.</div></div>`;
     return;
   }
-  let h=`<div class="card"><h2>🖥️ ${S.cur>=0?"Simulator":"Dashboard"}</h2><p class="sub">Defender: <b>${S.name}</b></p>${statsHTML()}`;
-  if(S.cur<0){
+  let h=`<div class="card"><h2>🖥️ ${S.cur>=0||S.practice?"Simulator":"Dashboard"}</h2><p class="sub">Defender: <b>${esc(S.name)}</b> · Assigned by teacher: <b>${esc(S.assigned)}</b></p>${statsHTML()}`;
+  if(S.practice){
+    const p=S.practice,sc=SCENARIOS[p.sc];
+    h+=`<h3>🤖 AI Practice Mission #${S.practiceDone+1} <span class="pill">${difficulty().name} · ${p.stream.length} packets</span></h3>
+    <p class="sub">Unlimited generated practice — a fresh stream every time, difficulty adapts to your accuracy.</p>
+    ${streamTable(p.stream)}<b>${sc.q}</b>`+
+    sc.opts.map((o,i)=>`<button class="opt" onclick="answerPractice(${i})">${"ABC"[i]}. ${o}</button>`).join("")+
+    mentorFeed()+
+    `<div class="btnrow"><button class="btn purp" onclick="toggleHint()">💡 AI Mentor hint</button>
+     <button class="btn ghost" onclick="endPractice()">← Dashboard</button></div>`+
+    (S.showHint?`<div class="feed mentor">🤖 <b>AI Mentor:</b> ${sc.hint}</div>`:"");
+  }else if(S.cur<0){
     h+=`<div class="missions">`+MISSIONS.map((m,i)=>{
       const done=S.done.includes(i),open=i<S.unlocked;
       return `<button class="m ${done?"done":""}" ${open?"":"disabled"} onclick="start(${i})">
       <span class="xp">+${m.xp} XP</span><b>${done?"✅":open?"🔓":"🔒"} Mission ${m.n}</b><span>${m.d}</span></button>`}).join("")+`</div>`;
-    if(S.done.length===6)h+=`<div class="feed good">🏆 <b>ALL MISSIONS COMPLETE!</b> Final score: <b>${S.xp} XP</b>, Level <b>${level(S.xp)}</b>, accuracy <b>${S.att?Math.round(S.cor/S.att*100):100}%</b>. You defended the network, ${S.name}. 🛡️</div>`;
-    else if(S.msg)h+=`<div class="feed ${S.msgCls}">${S.msg}</div>`;
-    else h+=`<div class="feed">Pick an unlocked mission to start investigating.</div>`;
-    h+=`<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" onclick="resetAll()">↺ Reset progress</button><button class="btn ghost" onclick="logout()">Log out</button></div>`;
+    if(S.done.length===6){
+      const code=certCode();
+      h+=`<div class="feed good">🏆 <b>ALL MISSIONS COMPLETE!</b> Final score: <b>${S.xp} XP</b>, Level <b>${level(S.xp)}</b>, accuracy <b>${accuracy()}%</b>.<br>
+      Certificate verification code: <b>${code}</b></div>
+      <div class="btnrow"><button class="btn grn" onclick="downloadCert()">🎓 Download certificate (PNG)</button>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent("https://soneom14.github.io/-PacketGuard/")}">Share on LinkedIn</a>
+      <button class="btn purp" onclick="startPractice()">🤖 Unlimited AI practice</button></div>`;
+    }else{
+      h+=mentorFeed()||`<div class="feed">Pick an unlocked mission — or train with unlimited AI practice missions.</div>`;
+      h+=`<div class="btnrow"><button class="btn purp" onclick="startPractice()">🤖 AI Practice (unlimited)</button></div>`;
+    }
+    h+=`<div class="btnrow"><button class="btn ghost" onclick="resetAll()">↺ Reset progress</button><button class="btn ghost" onclick="logout()">Log out</button></div>`;
   }else{
-    const m=MISSIONS[S.cur],rows=S.stream||[];
-    h+=`<h2 style="margin-top:16px">Mission ${m.n} <span style="color:var(--amb);font-size:13px">+${m.xp} XP</span></h2>
-    <p class="sub">${m.brief}</p>
-    <table><tr><th>SEQ</th><th>PROTOCOL</th><th>SIZE</th><th>CHECKSUM</th></tr>
-    ${rows.map((r,i)=>`<tr class="row" style="animation-delay:${i*0.09}s"><td>${r.seq}</td><td>${r.proto}</td><td>${r.size} B</td><td class="${r.sum==="OK"?"ok":r.sum==="SYN"?"warn":"bad"}">${r.sum}</td></tr>`).join("")}</table>
-    <b>${m.q}</b>`+m.opts.map((o,i)=>`<button class="opt" onclick="answer(${i})">${"ABC"[i]}. ${o}</button>`).join("");
-    h+=`<div class="feed ${S.msgCls}">${S.msg||"Analyse the stream, then choose. Wrong answers count against your accuracy."}</div>
-    <div style="margin-top:12px"><button class="btn ghost" onclick="back()">← Back to dashboard</button></div>`;
+    const m=MISSIONS[S.cur];
+    h+=`<h3>Mission ${m.n} <span style="color:var(--amb);font-size:13px">+${m.xp} XP</span> <span class="pill">AI difficulty: ${difficulty().name}</span></h3>
+    <p class="sub">${m.brief}</p>${streamTable(S.stream||[])}<b>${m.q}</b>`+
+    m.opts.map((o,i)=>`<button class="opt" onclick="answer(${i})">${"ABC"[i]}. ${o}</button>`).join("")+
+    (mentorFeed()||`<div class="feed">Analyse the stream, then choose. Wrong answers count against your accuracy — the AI Mentor will explain either way.</div>`)+
+    `<div class="btnrow"><button class="btn purp" onclick="toggleHint()">💡 AI Mentor hint</button>
+     <button class="btn ghost" onclick="back()">← Back to dashboard</button></div>`+
+    (S.showHint?`<div class="feed mentor">🤖 <b>AI Mentor:</b> ${m.hint}</div>`:"");
   }
   el.innerHTML=h+"</div>";
 }
-window.login=function(){const v=document.getElementById("nm").value.trim();S.name=v||"Defender";S.screen="dash";S.msg="";save()};
-window.logout=function(){S.screen="login";S.cur=-1;save()};
-window.start=function(i){S.cur=i;S.stream=genStream(MISSIONS[i].sc);S.msg="";S.msgCls="";save()};
-window.back=function(){S.cur=-1;S.msg="";save()};
+window.login=function(){const v=document.getElementById("nm").value.trim();S.name=v||"Defender";S.screen="dash";S.view="game";S.msg="";save()};
+window.logout=function(){S.screen="login";S.cur=-1;S.practice=null;save()};
+window.start=function(i){S.cur=i;S.practice=null;S.stream=genStream(MISSIONS[i].sc);S.msg="";S.msgCls="";S.showHint=false;save()};
+window.back=function(){S.cur=-1;S.msg="";S.showHint=false;save()};
+window.toggleHint=function(){S.showHint=!S.showHint;save()};
 window.answer=function(i){
   const m=MISSIONS[S.cur];S.att++;
   if(i===m.a){
     S.cor++;let gained=0;
     if(!S.done.includes(S.cur)){S.done.push(S.cur);S.xp+=m.xp;gained=m.xp}
     S.unlocked=Math.max(S.unlocked,Math.min(6,S.cur+2));
-    S.msg=`✅ <b>CORRECT!</b> ${m.why}${gained?` <b>+${gained} XP</b> earned.`:" (already completed — no extra XP)"} ${S.done.length===6?"":"Next mission unlocked 🔓"}`;
+    S.msg=`✅ <b>CORRECT!</b><br>🤖 <b>AI Mentor:</b> ${m.why}${gained?`<br><b>+${gained} XP</b> earned.`:"<br>(already completed — no extra XP)"} ${S.done.length===6?"":"Next mission unlocked 🔓"}`;
     S.msgCls="good";S.cur=-1;
   }else{
-    S.msg="❌ <b>Not quite.</b> Re-examine the sequence numbers and checksums — the anomaly is in there. Accuracy updated, try again (stream regenerated).";
+    S.msg=`❌ <b>Not quite.</b><br>🤖 <b>AI Mentor:</b> ${m.hint} Accuracy is now ${accuracy()}% — difficulty adapts automatically. Fresh stream generated, try again.`;
     S.msgCls="badf";S.stream=genStream(m.sc);
   }
+  S.showHint=false;save();
+};
+window.startPractice=function(){
+  const keys=Object.keys(SCENARIOS);
+  const sc=keys[Math.floor(Math.random()*keys.length)];
+  S.practice={sc:sc,stream:genStream(sc)};S.cur=-1;S.msg="";S.msgCls="";S.showHint=false;save();
+};
+window.endPractice=function(){S.practice=null;S.msg="";save()};
+window.answerPractice=function(i){
+  const sc=SCENARIOS[S.practice.sc];S.att++;
+  if(i===sc.a){
+    S.cor++;S.practiceDone++;S.xp+=10;
+    S.msg=`✅ <b>CORRECT — ${sc.label}.</b><br>🤖 <b>AI Mentor:</b> ${sc.why}<br><b>+10 XP</b> practice bonus. Accuracy ${accuracy()}% → difficulty: <b>${difficulty().name}</b>.`;
+    S.msgCls="good";S.practice=null;
+  }else{
+    S.msg=`❌ <b>Not quite.</b><br>🤖 <b>AI Mentor:</b> ${sc.hint} New stream generated — same anomaly type, different numbers.`;
+    S.msgCls="badf";S.practice.stream=genStream(S.practice.sc);
+  }
+  S.showHint=false;save();
+};
+window.resetAll=function(){const name=S.name,assigned=S.assigned;S=fresh();S.name=name;S.assigned=assigned;S.screen="dash";save()};
+/* ================= CERTIFICATE ================= */
+function certCode(){
+  const raw=(S.name+"|"+S.xp+"|"+accuracy()+"|PacketGuard").split("");
+  let h1=0x811c9dc5;raw.forEach(c=>{h1^=c.charCodeAt(0);h1=Math.imul(h1,0x01000193)>>>0});
+  return "PG-"+h1.toString(16).toUpperCase().padStart(8,"0");
+}
+window.downloadCert=function(){
+  const c=document.createElement("canvas");c.width=1200;c.height=800;
+  const x=c.getContext("2d");
+  x.fillStyle="#070b16";x.fillRect(0,0,1200,800);
+  x.strokeStyle="#38bdf8";x.lineWidth=6;x.strokeRect(36,36,1128,728);
+  x.strokeStyle="#1c2b4a";x.lineWidth=2;x.strokeRect(56,56,1088,688);
+  x.textAlign="center";
+  x.fillStyle="#38bdf8";x.font="bold 34px system-ui";x.fillText("🛡️ PACKETGUARD",600,140);
+  x.fillStyle="#94a3b8";x.font="20px system-ui";x.fillText("CERTIFICATE OF COMPLETION",600,185);
+  x.fillStyle="#e6f1ff";x.font="24px system-ui";x.fillText("This certifies that",600,265);
+  x.fillStyle="#fbbf24";x.font="bold 64px system-ui";x.fillText(S.name||"Defender",600,345);
+  x.fillStyle="#e6f1ff";x.font="24px system-ui";
+  x.fillText("completed all 6 PacketGuard SOC investigation missions",600,415);
+  x.fillText("Threat Identification · Packet Loss · Duplicates · Reordering · Tampering · Final Challenge",600,455);
+  x.font="bold 28px system-ui";x.fillStyle="#4ade80";
+  x.fillText(S.xp+" XP   ·   Level "+level(S.xp)+"   ·   Accuracy "+accuracy()+"%",600,535);
+  x.fillStyle="#94a3b8";x.font="20px system-ui";
+  x.fillText("Issued "+new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}),600,605);
+  x.fillText("Verification code: "+certCode()+"  ·  soneom14.github.io/-PacketGuard",600,645);
+  x.fillText("Built by Om Sone · MIT ADT University, Pune",600,700);
+  const a=document.createElement("a");
+  a.download="PacketGuard-Certificate-"+(S.name||"Defender").replace(/\s+/g,"-")+".png";
+  a.href=c.toDataURL("image/png");a.click();
+};
+/* ================= TEACHER CONSOLE ================= */
+function seededClass(){
+  let seed=20261218;
+  const rand=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+  const first=["Aarav","Ananya","Arjun","Diya","Kabir","Meera","Rohan","Sneha","Vikram","Priya","Aditya","Ishita","Karan","Neha","Rahul","Tanvi","Varun","Kavya","Nikhil","Pooja","Sahil","Riya","Manav","Shruti","Yash","Anjali","Dev","Gauri","Omkar","Naina"];
+  const last=["Sharma","Patil","Deshmukh","Kulkarni","Joshi","Pawar","Shinde","More","Chavan","Jadhav"];
+  return first.map((f,i)=>{
+    const missions=Math.min(6,Math.floor(rand()*7.4));
+    const xp=missions*50+(missions===6?50:0)+Math.floor(rand()*40);
+    const att=missions+Math.floor(rand()*6);
+    const acc=att?Math.round(45+rand()*55):0;
+    return{name:f+" "+last[i%last.length],roll:"CS-"+String(i+1).padStart(2,"0"),
+      xp:xp,missions:missions,att:att,acc:acc,
+      last:["Port scan","Packet loss","Duplicates","Reordering","Tampering","Final challenge"][Math.min(5,missions)]};
+  }).sort((a,b)=>b.xp-a.xp);
+}
+const DEMO_CLASS=seededClass();
+function downloadCSV(filename,rows){
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function renderTeacher(el){
+  const cls=DEMO_CLASS;
+  const avgAcc=Math.round(cls.reduce((a,s)=>a+s.acc,0)/cls.length);
+  const finished=cls.filter(s=>s.missions===6).length;
+  const sel=S.teacherSel!=null?cls[S.teacherSel]:null;
+  el.innerHTML=`<div class="card"><h2>👩‍🏫 Teacher Console</h2>
+  <p class="sub">Class analytics, leaderboard, assignments and marks export — the part colleges pay for.
+  <span class="pill demo">DEMO CLASS · seeded sample data, not real students</span></p>
+  <div class="stats" style="margin-top:12px">
+    <div class="stat"><b>${cls.length}</b><span>Students</span></div>
+    <div class="stat"><b>${avgAcc}%</b><span>Avg accuracy</span></div>
+    <div class="stat"><b>${finished}</b><span>Finished all 6</span></div>
+    <div class="stat"><b>${cls[0].xp}</b><span>Top XP</span></div></div>
+  <h3>📋 Assign mission set</h3>
+  <select id="assignSel">
+    ${["All 6 missions","Missions 01–03 (basics)","Missions 04–06 (advanced)","AI practice ×10","PCAP Lab investigation"].map(o=>
+      `<option ${S.assigned===o?"selected":""}>${o}</option>`).join("")}
+  </select>
+  <div class="btnrow"><button class="btn" onclick="assignSet()">Assign to class</button>
+  <button class="btn grn" onclick="exportMarks()">⬇ Export marks CSV</button></div>
+  <div class="feed ${S.msgCls}">${S.msg||"Currently assigned: <b>"+esc(S.assigned)+"</b>. Click any student for drill-down."}</div>
+  <h3>🏆 Leaderboard <span class="pill demo">demo class</span></h3>
+  <div class="scrollx"><table><tr><th>#</th><th>STUDENT</th><th>ROLL</th><th>XP</th><th>MISSIONS</th><th>ACCURACY</th></tr>
+  ${cls.map((s,i)=>`<tr class="clickable" onclick="teacherDrill(${i})"><td>${i+1}</td><td>${esc(s.name)}</td><td>${s.roll}</td><td>${s.xp}</td><td>${s.missions}/6</td><td class="${s.acc>=80?"ok":s.acc>=60?"warn":"bad"}">${s.acc}%</td></tr>`).join("")}
+  </table></div>
+  ${sel?`<div class="feed mentor"><b>${esc(sel.name)}</b> (${sel.roll}) — ${sel.xp} XP · Level ${level(sel.xp)} · ${sel.missions}/6 missions · ${sel.acc}% accuracy over ${sel.att} attempts · currently on: ${sel.last}.<br>
+  🤖 <b>AI Mentor note:</b> ${sel.acc>=85?"Ready for CTF Event mode and PCAP Lab investigations.":sel.acc>=65?"Solid progress — assign AI practice to push accuracy above 85%.":"Needs support: assign Missions 01–03 with AI Mentor hints enabled."}</div>`:""}
+  </div>`;
+}
+window.assignSet=function(){S.assigned=document.getElementById("assignSel").value;
+  S.msg="✅ Assigned <b>"+esc(S.assigned)+"</b> to the demo class. It now shows on the student dashboard.";S.msgCls="good";save()};
+window.teacherDrill=function(i){S.teacherSel=i;save()};
+window.exportMarks=function(){
+  downloadCSV("packetguard-marks.csv",
+   [["Rank","Student","Roll","XP","Level","Missions completed","Accuracy %","Attempts"]]
+   .concat(DEMO_CLASS.map((s,i)=>[i+1,s.name,s.roll,s.xp,level(s.xp),s.missions,s.acc,s.att])));
+};
+/* ================= PCAP LAB ================= */
+const SAMPLES={
+ mixed:{label:"Sample: mixed incident",make:()=>genStream("mixed",14)},
+ scan:{label:"Sample: port scan",make:()=>genStream("threat",10)},
+ clean:{label:"Sample: clean traffic",make:()=>genStream("normal",12)}
+};
+function renderPcap(el){
+  const r=S.pcap;
+  el.innerHTML=`<div class="card"><h2>🔬 PCAP Investigation Lab</h2>
+  <p class="sub">Upload a real capture (<b>.pcap</b>) or a packet export (<b>.txt / .csv</b> with seq, proto, size, checksum columns).
+  Parsing and analysis run entirely in your browser — nothing is uploaded anywhere. The same analyser is available server-side as <code>POST /api/analyze</code>.</p>
+  <div class="btnrow">${Object.keys(SAMPLES).map(k=>`<button class="btn ghost" onclick="loadSample('${k}')">${SAMPLES[k].label}</button>`).join("")}</div>
+  <label style="display:block;margin-top:14px">Or upload your capture</label>
+  <input type="file" id="pcapFile" accept=".pcap,.cap,.txt,.csv" onchange="handleCapture(this)">
+  <div id="pcapOut">${r?pcapReportHTML(r):`<div class="feed">Pick a sample capture or upload a file to generate a graded investigation report.</div>`}</div>
+  </div>`;
+}
+function pcapReportHTML(r){
+  const a=r.analysis;
+  return `<div class="stats" style="margin-top:12px">
+   <div class="stat"><b>${a.total}</b><span>Packets</span></div>
+   <div class="stat"><b>${a.bytes}</b><span>Bytes</span></div>
+   <div class="stat"><b>${a.grade}</b><span>Grade</span></div>
+   <div class="stat"><b>${a.score}/100</b><span>Health score</span></div>
+   <div class="stat"><b>${a.risk}</b><span>Risk</span></div></div>
+  <div class="feed ${a.findings.length?"badf":"good"}"><b>${esc(r.source)}</b> — ${a.findings.length?
+    a.findings.map(f=>`<br>🚨 <b>${f.type}</b> [${f.sev}] — ${esc(f.detail)}`).join(""):
+    "<br>✅ No anomalies detected. Clean capture."}
+  <br>Summary: loss ${a.summary.packet_loss} · duplicates ${a.summary.duplicates} · reordered ${a.summary.reordered} · integrity errors ${a.summary.integrity_errors} · port scan ${a.summary.port_scan?"YES":"no"}</div>
+  ${streamTable(r.packets.slice(0,40))}
+  ${r.packets.length>40?`<p class="sub">Showing first 40 of ${r.packets.length} packets.</p>`:""}`;
+}
+window.loadSample=function(k){
+  const pk=SAMPLES[k].make();
+  S.pcap={source:SAMPLES[k].label,packets:pk,analysis:analysePackets(pk)};save();
+};
+function parseTextCapture(text){
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return[];
+  let idx={seq:0,proto:1,size:2,sum:3},start=0;
+  const head=lines[0].toLowerCase();
+  if(/seq|proto|size|checksum|length/.test(head)){
+    const cols=head.split(/[,\t; ]+/);
+    cols.forEach((c,i)=>{if(/seq/.test(c))idx.seq=i;else if(/proto/.test(c))idx.proto=i;
+      else if(/size|length|bytes/.test(c))idx.size=i;else if(/check|integrity|status/.test(c))idx.sum=i});
+    start=1;
+  }
+  const out=[];
+  for(let i=start;i<lines.length&&out.length<1000;i++){
+    const parts=lines[i].split(/[,\t;]+|\s+/).filter(Boolean);
+    const seq=parseInt(parts[idx.seq],10);
+    if(isNaN(seq))continue;
+    out.push({seq:seq,proto:(parts[idx.proto]||"TCP").toUpperCase(),
+      size:parseInt(parts[idx.size],10)||0,
+      sum:(parts[idx.sum]||"OK").toUpperCase(),src:"capture"});
+  }
+  return out;
+}
+function parsePcap(buf){
+  const v=new DataView(buf);
+  if(buf.byteLength<24)throw new Error("File too small to be a pcap");
+  const magic=v.getUint32(0,false);
+  let le; // little-endian?
+  if(magic===0xa1b2c3d4)le=false;
+  else if(magic===0xd4c3b2a1)le=true;
+  else if(magic===0xa1b23c4d||magic===0x4d3cb2a1)le=(magic===0x4d3cb2a1);
+  else throw new Error("Not a classic pcap file (bad magic). Try a .txt/.csv export instead.");
+  const linktype=v.getUint32(20,le);
+  const out=[];let off=24,idx=0;
+  while(off+16<=buf.byteLength&&out.length<1000){
+    const tsSec=v.getUint32(off,le),incl=v.getUint32(off+8,le);
+    off+=16;
+    if(incl>262144||off+incl>buf.byteLength)break;
+    const pkt=new Uint8Array(buf,off,incl);
+    let seq=idx+1,proto="RAW",sum="OK",src="capture",port=null;
+    try{
+      let ipOff=-1;
+      if(linktype===1&&incl>14&&pkt[12]===0x08&&pkt[13]===0x00)ipOff=14;      // Ethernet/IPv4
+      else if(linktype===101||linktype===12)ipOff=0;                            // raw IP
+      else if(linktype===113&&incl>16)ipOff=16;                                 // Linux cooked
+      if(ipOff>=0&&incl>ipOff+20&&(pkt[ipOff]>>4)===4){
+        const ihl=(pkt[ipOff]&0x0f)*4,ipProto=pkt[ipOff+9];
+        src=pkt[ipOff+12]+"."+pkt[ipOff+13]+"."+pkt[ipOff+14]+"."+pkt[ipOff+15];
+        const tOff=ipOff+ihl;
+        if(ipProto===6&&incl>=tOff+20){ // TCP
+          port=(pkt[tOff+2]<<8)|pkt[tOff+3];
+          seq=((pkt[tOff+4]<<24)>>>0)+(pkt[tOff+5]<<16)+(pkt[tOff+6]<<8)+pkt[tOff+7];
+          seq=seq>>>0;proto="TCP/"+port;
+          if(pkt[tOff+13]&0x02)sum="SYN"; // SYN flag
+        }else if(ipProto===17&&incl>=tOff+8){ // UDP
+          port=(pkt[tOff+2]<<8)|pkt[tOff+3];proto="UDP/"+port;
+        }else proto="IP/"+ipProto;
+      }
+    }catch(e){/* keep basic record */}
+    out.push({seq:seq,proto:proto,size:incl,sum:sum,src:src,port:port,time:tsSec});
+    off+=incl;idx++;
+  }
+  if(!out.length)throw new Error("No packet records found in pcap");
+  // Normalise raw TCP sequence numbers to a small range for loss/dup analysis
+  const tcpSeqs=out.filter(p=>p.proto.indexOf("TCP")===0).map(p=>p.seq);
+  if(tcpSeqs.length){
+    // Rank-map raw TCP byte-stream sequences: preserves duplicates
+    // and ordering without inventing packet loss from payload gaps.
+    const ranks={};[...new Set(tcpSeqs)].sort((a,b)=>a-b)
+      .forEach((s,i)=>ranks[s]=i+1);
+    out.forEach(p=>{if(p.proto.indexOf("TCP")===0)p.seq=ranks[p.seq]});
+  }
+  return out;
+}
+window.handleCapture=function(input){
+  const file=input.files&&input.files[0];if(!file)return;
+  const done=(pk,source)=>{
+    if(!pk.length){S.pcap={source:source,packets:[],analysis:analysePackets([])};}
+    else S.pcap={source:source,packets:pk.slice(0,200),analysis:analysePackets(pk)};
+    save();
+  };
+  if(/\.(pcap|cap)$/i.test(file.name)){
+    file.arrayBuffer().then(buf=>{
+      try{done(parsePcap(buf),"Uploaded capture: "+file.name)}
+      catch(e){document.getElementById("pcapOut").innerHTML=`<div class="feed badf">⚠️ ${esc(e.message)}</div>`}
+    });
+  }else{
+    file.text().then(text=>{
+      const pk=parseTextCapture(text);
+      if(!pk.length){document.getElementById("pcapOut").innerHTML=`<div class="feed badf">⚠️ No packet rows parsed. Expected columns like: seq, proto, size, checksum</div>`;return}
+      done(pk,"Uploaded export: "+file.name);
+    });
+  }
+};
+/* ================= CTF EVENT MODE ================= */
+let ctfTimer=null;
+function ctfParticipants(){
+  const names=["Aarav S.","Meera K.","Kabir P.","Diya J.","Rohan M.","Sneha D.","Vikram C.","Priya N."];
+  return names.map(n=>({name:n,score:rnd(0,150)}));
+}
+function renderCtf(el){
+  const c=S.ctf;
+  if(!c||c.phase==="lobby"){
+    el.innerHTML=`<div class="card"><h2>🏴 CTF Event Mode</h2>
+    <p class="sub">Host a timed campus CTF in one click — the event format global platforms charge thousands of dollars a day for.
+    <span class="pill demo">Demo event · simulated participants</span></p>
+    <div class="btnrow"><button class="btn" onclick="hostCtf()">🎛️ Host new event</button></div>
+    <label style="display:block;margin-top:16px">Join with event code</label>
+    <input id="joinCode" placeholder="e.g. PG-7K2QX" maxlength="10">
+    <button class="btn ghost" onclick="joinCtf()">Join event</button>
+    <div class="feed">${S.msg||"Host generates a join code, 5 timed challenges, live leaderboard and a scoreboard export for the organiser."}</div></div>`;
+    return;
+  }
+  const board=[...c.participants,{name:(S.name||"You")+" (you)",score:c.score,you:true}]
+    .sort((a,b)=>b.score-a.score);
+  let h=`<div class="card"><h2>🏴 CTF Event ${c.phase==="done"?"— Final Scoreboard":"Live"}</h2>
+  <div class="bigcode">${esc(c.code)}</div>
+  <p class="sub" style="text-align:center;margin-top:8px">Share this code with participants ·
+  <b id="ctfClock">${c.phase==="done"?"Event finished":"--:--"}</b> ·
+  Challenge ${Math.min(c.idx+1,5)}/5 · Your score <b>${c.score}</b></p>`;
+  if(c.phase==="live"&&c.current){
+    const sc=SCENARIOS[c.current.sc];
+    h+=`<h3>Challenge ${c.idx+1}: ${sc.label} <span class="pill">100 pts · speed bonus</span></h3>
+    ${streamTable(c.current.stream)}<b>${sc.q}</b>`+
+    sc.opts.map((o,i)=>`<button class="opt" onclick="answerCtf(${i})">${"ABC"[i]}. ${o}</button>`).join("")+
+    mentorFeed();
+  }else if(c.phase==="done"){
+    h+=`<div class="feed good">🏆 Event complete. Your final score: <b>${c.score}</b>. Export the scoreboard for prizes / lab marks.</div>
+    <div class="btnrow"><button class="btn grn" onclick="exportScoreboard()">⬇ Export scoreboard CSV</button>
+    <button class="btn ghost" onclick="hostCtf()">Host another event</button></div>`;
+  }
+  h+=`<h3>📊 Live leaderboard <span class="pill demo">simulated participants</span></h3>
+  <div class="scrollx"><table><tr><th>#</th><th>PARTICIPANT</th><th>SCORE</th></tr>
+  ${board.map((p,i)=>`<tr><td>${i+1}</td><td>${p.you?"<b>"+esc(p.name)+"</b>":esc(p.name)}</td><td>${p.score}</td></tr>`).join("")}
+  </table></div></div>`;
+  el.innerHTML=h;
+  if(c.phase==="live")startCtfClock();
+}
+function newCtfChallenge(){
+  const keys=["threat","loss","dup","reorder","tamper","mixed"];
+  const sc=keys[Math.floor(Math.random()*keys.length)];
+  return{sc:sc,stream:genStream(sc,10),startedAt:Date.now()};
+}
+window.hostCtf=function(){
+  const code="PG-"+Array.from({length:5},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[rnd(0,30)]).join("");
+  S.ctf={code:code,phase:"live",idx:0,score:0,participants:ctfParticipants(),
+    current:newCtfChallenge(),endsAt:Date.now()+5*60*1000};
+  S.msg="";S.msgCls="";save();
+};
+window.joinCtf=function(){
+  const v=(document.getElementById("joinCode").value||"").trim().toUpperCase();
+  if(!v){S.msg="Enter an event code first — or host a new event.";save();return}
+  S.ctf={code:v,phase:"live",idx:0,score:0,participants:ctfParticipants(),
+    current:newCtfChallenge(),endsAt:Date.now()+5*60*1000};
+  S.msg="";save();
+};
+window.answerCtf=function(i){
+  const c=S.ctf,sc=SCENARIOS[c.current.sc];
+  c.participants.forEach(p=>{if(Math.random()<0.55)p.score+=rnd(40,110)});
+  if(i===sc.a){
+    const secs=Math.max(0,Math.round((Date.now()-c.current.startedAt)/1000));
+    const pts=100+Math.max(0,50-secs*2);
+    c.score+=pts;
+    S.msg=`✅ <b>Correct!</b> ${sc.why} <b>+${pts} pts</b> (speed bonus included).`;S.msgCls="good";
+  }else{
+    S.msg=`❌ <b>Wrong.</b> 🤖 ${sc.hint}`;S.msgCls="badf";
+  }
+  c.idx++;
+  if(c.idx>=5){c.phase="done";c.current=null;if(ctfTimer)clearInterval(ctfTimer)}
+  else c.current=newCtfChallenge();
   save();
 };
-window.resetAll=function(){const name=S.name;S=fresh();S.name=name;S.screen="dash";save()};
+function startCtfClock(){
+  if(ctfTimer)clearInterval(ctfTimer);
+  const tick=()=>{
+    const el=document.getElementById("ctfClock");
+    if(!el||!S.ctf||S.ctf.phase!=="live"){clearInterval(ctfTimer);return}
+    const left=Math.max(0,S.ctf.endsAt-Date.now());
+    const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+    el.textContent="⏱ "+m+":"+String(s).padStart(2,"0")+" left";
+    if(left<=0){S.ctf.phase="done";S.ctf.current=null;clearInterval(ctfTimer);save()}
+  };
+  tick();ctfTimer=setInterval(tick,1000);
+}
+window.exportScoreboard=function(){
+  const c=S.ctf;
+  const board=[...c.participants,{name:(S.name||"You"),score:c.score}].sort((a,b)=>b.score-a.score);
+  downloadCSV("packetguard-ctf-"+c.code+".csv",
+    [["Rank","Participant","Score","Event"]].concat(board.map((p,i)=>[i+1,p.name,p.score,c.code])));
+};
+/* ================= PRICING ================= */
+function renderPricing(el){
+  el.innerHTML=`<div class="card"><h2>💰 Pricing — built for Indian colleges</h2>
+  <p class="sub">Global platforms bill in USD at roughly ₹1,100–1,400 per student per month, and managed college CTF events start around $2,750–$5,000 a day.
+  PacketGuard is priced for Indian lab budgets, in rupees.</p>
+  <div class="grid3">
+    <div class="card" style="margin:0"><h3>🎓 Student</h3><div class="price">Free</div>
+      <ul class="tick"><li>6 story missions</li><li>Unlimited AI practice</li><li>PCAP Lab samples</li><li>Certificate on completion</li></ul>
+      <button class="btn ghost" onclick="setView('game')">Play free</button></div>
+    <div class="card" style="margin:0;border-color:var(--acc)"><h3>🏫 College <span class="pill">POPULAR</span></h3>
+      <div class="price">₹149<small>/student/month</small></div>
+      <ul class="tick"><li>Teacher Console + leaderboard</li><li>Assignments & marks CSV export</li><li>PCAP Lab for lab periods</li><li>Verifiable certificates</li><li>INR billing, semester plans</li></ul>
+      <a class="btn" href="https://github.com/soneom14/-PacketGuard/issues/new?title=PacketGuard%20College%20Pilot" target="_blank" rel="noopener">Request a pilot</a></div>
+    <div class="card" style="margin:0"><h3>🏴 CTF Event</h3><div class="price">₹4,999<small>/event day</small></div>
+      <ul class="tick"><li>Host mode + join codes</li><li>Timed challenges, live board</li><li>Scoreboard export</li><li>Up to 500 participants</li></ul>
+      <button class="btn purp" onclick="setView('ctf')">Try host mode</button></div>
+  </div>
+  <h3>Why colleges switch</h3>
+  <div class="scrollx"><table><tr><th></th><th>PacketGuard</th><th>Global platforms</th></tr>
+  <tr><td>Price / student / month</td><td class="ok">₹149</td><td>~₹1,100–1,400 (USD billing)</td></tr>
+  <tr><td>College CTF event day</td><td class="ok">₹4,999</td><td>~$2,750–$5,000</td></tr>
+  <tr><td>Teacher analytics + marks export</td><td class="ok">Built in</td><td>Business/Education licence</td></tr>
+  <tr><td>Runs on college Wi-Fi / shared PCs</td><td class="ok">Browser only, no installs</td><td>VPN / AttackBox often needed</td></tr>
+  <tr><td>Aligned to Indian CN / security labs</td><td class="ok">Yes</td><td>Generic global content</td></tr></table></div>
+  <div class="feed">📈 <b>The maths a panel understands:</b> one department, 300 students × ₹149 × 10 months ≈ <b>₹4.47 lakh/year</b> — from a single college, at a price a lab budget can actually approve.</div>
+  </div>`;
+}
 render();
 </script>
 </body>

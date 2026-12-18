@@ -128,6 +128,66 @@ class TestPacketGuardAPI(unittest.TestCase):
         self.assertEqual(data["scenario"], "mixed")
         self.assertEqual(data["count"], 20)
 
+    def test_analyze_capture_with_aliases(self):
+        packets = [
+            {"seq": 101, "proto": "TCP", "size": 512,
+             "checksum": "OK"},
+            {"seq": 102, "proto": "TCP", "size": 512,
+             "checksum": "OK"},
+            {"seq": 102, "proto": "TCP", "size": 512,
+             "checksum": "OK"},
+            {"seq": 104, "proto": "TCP", "size": 512,
+             "checksum": "FAIL"},
+        ]
+        response = self.client.post(
+            "/api/analyze", json={"packets": packets}
+        )
+        self.assertEqual(response.status_code, 200)
+        data = response.get_json()
+        self.assertTrue(data["success"])
+        self.assertEqual(data["count"], 4)
+        summary = data["analysis"]["summary"]
+        self.assertEqual(summary["packet_loss"], 1)
+        self.assertEqual(summary["duplicates"], 1)
+        self.assertEqual(summary["integrity_errors"], 1)
+        self.assertIn("grade", data["report"])
+        threat_types = {
+            t["type"] for t in data["threats"]["threats"]
+        }
+        self.assertIn("POSSIBLE_TAMPERING", threat_types)
+
+    def test_analyze_detects_port_scan(self):
+        packets = [
+            {"sequence": 200 + i, "protocol": "TCP/%d" % port,
+             "size": 64, "checksum": "SYN",
+             "source": "10.0.0.9"}
+            for i, port in enumerate(
+                [22, 80, 443, 3389, 8080, 21]
+            )
+        ]
+        response = self.client.post(
+            "/api/analyze", json={"packets": packets}
+        )
+        data = response.get_json()
+        threat_types = {
+            t["type"] for t in data["threats"]["threats"]
+        }
+        self.assertIn("PORT_SCAN", threat_types)
+        self.assertEqual(data["threats"]["risk_level"], "MEDIUM")
+
+    def test_analyze_rejects_empty_and_oversized(self):
+        response = self.client.post(
+            "/api/analyze", json={"packets": []}
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(response.get_json()["success"])
+
+        response = self.client.post(
+            "/api/analyze",
+            json={"packets": [{"seq": i} for i in range(1001)]},
+        )
+        self.assertEqual(response.status_code, 400)
+
     def test_unknown_route_is_json_404(self):
         response = self.client.get("/no-such-page.html")
         self.assertEqual(response.status_code, 404)

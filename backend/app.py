@@ -263,6 +263,130 @@ def simulate_packets():
 
 
 # ============================================================
+# PACKET CAPTURE ANALYSIS API (v2)
+# ============================================================
+
+def _as_int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def normalize_packet(raw, index):
+    """Accept demo/PCAP-export field aliases; return engine packet."""
+    if not isinstance(raw, dict):
+        return None
+    sequence = _as_int(
+        raw.get("sequence", raw.get("seq", raw.get("sequence_number")))
+    )
+    protocol = str(raw.get("protocol", raw.get("proto", "TCP"))).upper()
+    destination_port = _as_int(
+        raw.get(
+            "destination_port",
+            raw.get("dst_port", raw.get("port")),
+        )
+    )
+    # Demo streams encode scans as e.g. "TCP/3389".
+    if "/" in protocol:
+        protocol, _, port_text = protocol.partition("/")
+        if destination_port is None:
+            destination_port = _as_int(port_text)
+    integrity = raw.get(
+        "integrity",
+        raw.get("checksum", raw.get("status", "VALID")),
+    )
+    integrity = str(integrity).upper()
+    if integrity in ("OK", "VALID", "PASS", "PASSED", "TRUE"):
+        integrity = "VALID"
+    elif integrity in ("SYN", "NORMAL"):
+        integrity = "VALID"
+    else:
+        integrity = "INVALID"
+    return {
+        "id": _as_int(raw.get("id")) or index + 1,
+        "source": raw.get("source", raw.get("src", "capture")),
+        "destination": raw.get(
+            "destination", raw.get("dst", "capture")
+        ),
+        "source_port": _as_int(raw.get("source_port")),
+        "destination_port": destination_port,
+        "protocol": protocol or "TCP",
+        "sequence": sequence,
+        "timestamp": raw.get("timestamp", raw.get("time")),
+        "size": _as_int(raw.get("size", raw.get("length"))) or 0,
+        "integrity": integrity,
+        "status": "NORMAL" if integrity == "VALID" else "ANOMALY",
+    }
+
+
+@app.route(
+    "/api/analyze",
+    methods=["POST"]
+)
+def analyze_capture():
+    data = request.get_json(
+        silent=True
+    ) or {}
+    raw_packets = data.get("packets")
+
+    if not isinstance(raw_packets, list) or not raw_packets:
+        return jsonify({
+            "success": False,
+            "error": "Provide a non-empty 'packets' list.",
+        }), 400
+
+    if len(raw_packets) > 1000:
+        return jsonify({
+            "success": False,
+            "error": "Capture too large: maximum 1000 packets.",
+        }), 400
+
+    packets = []
+    for index, raw in enumerate(raw_packets):
+        packet = normalize_packet(raw, index)
+        if packet is not None:
+            packets.append(packet)
+
+    if not packets:
+        return jsonify({
+            "success": False,
+            "error": "No valid packet objects found.",
+        }), 400
+
+    analysis = analyze_packets(packets)
+    threats = detect_threats(packets, analysis)
+    summary = analysis["summary"]
+    findings = sum(summary.values()) + (
+        1 if any(
+            t["type"] == "PORT_SCAN"
+            for t in threats["threats"]
+        ) else 0
+    )
+    score = max(0, 100 - findings * 18 - threats["risk_score"] // 5)
+    grade = (
+        "A" if score >= 90 else
+        "B" if score >= 75 else
+        "C" if score >= 60 else
+        "D" if score >= 45 else "F"
+    )
+
+    return jsonify({
+        "success": True,
+        "count": len(packets),
+        "packets": packets,
+        "analysis": analysis,
+        "threats": threats,
+        "report": {
+            "score": score,
+            "grade": grade,
+            "findings": findings,
+            "risk_level": threats["risk_level"],
+        },
+    })
+
+
+# ============================================================
 # SERVER ERROR HANDLER
 # ============================================================
 
