@@ -25,7 +25,7 @@
 
 </p>
 
-> **Live Demo vs Full Version:** The [live demo](https://soneom14.github.io/-PacketGuard/) is **PacketGuard v2** — a standalone static JavaScript port of the packet engine with the full game, Teacher Console, PCAP Lab, AI Mentor, certificates, CTF Event mode and pricing, playable instantly with no install. The full version in this repo runs the Flask backend + Python packet engine locally (see [Installation](#-installation)), where streams are generated and analysed server-side via `/api/simulate` and `/api/analyze`.
+> **Live Demo vs Full Version:** The [live demo](https://soneom14.github.io/-PacketGuard/) is **PacketGuard v3 (Hackathon Winner Edition)** — a standalone static JavaScript port of the packet engine with local profiles, real class mode, Live Attack Lab, impact dashboard, Hindi/English toggle, QR join, offline PWA, the full game, Teacher Console, PCAP Lab, AI Mentor, certificates, CTF Event mode and pricing, playable instantly with no install. The full version in this repo runs the Flask backend + Python packet engine locally (see [Installation](#-installation)), where streams are generated and analysed server-side via `/api/simulate`, `/api/analyze` and `/api/attack`.
 
 ---
 
@@ -35,6 +35,7 @@
 - [Problem Statement](#-problem-statement)
 - [Proposed Solution](#-proposed-solution)
 - [Key Features](#-key-features)
+- [PacketGuard v3 — Hackathon Winner Edition](#-packetguard-v3--hackathon-winner-edition)
 - [PacketGuard v2 — Cyber-Range for Colleges](#-packetguard-v2--cyber-range-for-colleges)
 - [Pricing](#-pricing)
 - [System Architecture](#️-system-architecture)
@@ -142,8 +143,24 @@ Everything runs locally with a single Flask server — no database, no external 
 - **Mission accuracy tracking** — every answer (right or wrong, across all six missions) is recorded and shown on the dashboard.
 - **Security dashboard** — profile, level progress, completion rate, mission accuracy, investigations, and anomalies detected, all read from saved progress.
 - **REST API** — `GET /api/health` and `POST /api/simulate` with input validation and count clamping (1–100 packets).
-- **Automated tests** — 31 stdlib `unittest` tests covering the generator, analyzer, threat detector, and API.
+- **Automated tests** — 33 stdlib `unittest` tests covering the generator, analyzer, threat detector, and API.
 - **Zero-build frontend** — plain HTML/CSS/JavaScript served directly by Flask.
+
+---
+
+# 🏆 PacketGuard v3 — Hackathon Winner Edition
+
+Built for the **SciX India Hackathon** prototype round: PacketGuard v3 turns the demo into evidence. Everything is live at [soneom14.github.io/-PacketGuard](https://soneom14.github.io/-PacketGuard/).
+
+- **👤 Local profiles** — student/teacher profiles with optional PIN (hashed, for shared college PCs), profile switcher, and persistent XP / accuracy / missions per profile. Honest by design: profiles are **saved on this device only** — no fake cloud claims, no personal data leaves the browser.
+- **🎓 Real class mode** — a teacher creates a class and gets a join code; students join with the code and the Teacher Console shows **real joined students and their real progress**, with real marks CSV export. The seeded 30-student class remains available as a clearly-labelled demo toggle.
+- **⚡ Live Attack Lab** — an animated real-time packet stream. Inject **port scan, tampering, flood/DoS, duplicate/replay or reordering** attacks, watch the detector fire severity alerts, and mitigate fast — response time is the score. Mirrored server-side as `POST /api/attack`.
+- **📈 Impact dashboard** — first-vs-latest accuracy, per-skill mastery bars, full attempt timeline, and an exportable impact report (CSV / print-to-PDF): measurable learning evidence for teachers and panels.
+- **🇮🇳 Hindi / English toggle** — main UI in English or हिंदी, persisted per device. Built for Bharat's colleges, not just metros.
+- **📱 QR join + offline PWA** — scan-to-open QR in the Teacher Console, installable app manifest and a service worker that caches the app shell, so PacketGuard keeps working on flaky college Wi-Fi after first load.
+- **✨ Polish** — landing hero, animations, mobile-responsive layout.
+- **✅ 33 automated tests** — including new `/api/attack` coverage (scan detection, all five attacks, validation).
+
 
 ---
 
@@ -475,7 +492,7 @@ The test suite uses only the Python standard library (`unittest`). API tests add
 python -m unittest discover -s tests -v
 ```
 
-31 tests cover: packet generation for every scenario, analyzer detection of all four anomalies, threat classification and risk scoring, `/api/health`, `/api/simulate` for every scenario, `/api/analyze` capture analysis (aliases, port-scan detection, validation), count clamping, invalid input fallbacks, static page/asset serving, and JSON 404 handling.
+33 tests cover: packet generation for every scenario, analyzer detection of all four anomalies, threat classification and risk scoring, `/api/health`, `/api/simulate` for every scenario, `/api/analyze` capture analysis (aliases, port-scan detection, validation), `/api/attack` Live Attack Lab simulation (all five attacks + validation), count clamping, invalid input fallbacks, static page/asset serving, and JSON 404 handling.
 
 ---
 
@@ -493,6 +510,7 @@ Optional environment variables for the server:
 
 # 🗺️ Roadmap & Future Scope
 
+- ✅ Shipped in v3: local profiles + PIN, real class mode with join codes, Live Attack Lab (+ `/api/attack`), impact dashboard, Hindi/English toggle, QR join, offline PWA.
 - ✅ Shipped in v2: Teacher Console, PCAP import + graded reports, AI Mentor with adaptive difficulty, certificates, timed CTF events with leaderboard, port-scan detection.
 - Real user accounts with hashed passwords and server-side progress storage (database) for multi-class deployments.
 - More anomaly types: SYN flood patterns, DNS tunnelling, ARP spoofing, beaconing.

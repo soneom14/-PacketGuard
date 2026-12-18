@@ -386,6 +386,95 @@ def analyze_capture():
     })
 
 
+
+# ============================================================
+# LIVE ATTACK LAB API (v3)
+# ============================================================
+
+ATTACK_SCENARIOS = {
+    "scan": {
+        "label": "Port Scan", "severity": "HIGH",
+        "description": "One source probing many ports - reconnaissance.",
+        "mitigation": "Block source IP at firewall",
+        "stream_scenario": None,
+    },
+    "tamper": {
+        "label": "Packet Tampering", "severity": "HIGH",
+        "description": "Checksum failures - payload modified in transit.",
+        "mitigation": "Drop modified packets and enforce TLS",
+        "stream_scenario": "tampered",
+    },
+    "flood": {
+        "label": "Flood / DoS Burst", "severity": "HIGH",
+        "description": "Traffic volume spike saturating the link.",
+        "mitigation": "Rate-limit and upstream filtering",
+        "stream_scenario": "normal",
+    },
+    "dup": {
+        "label": "Duplicate / Replay", "severity": "MEDIUM",
+        "description": "Repeated sequences - replay or retransmission storm.",
+        "mitigation": "Enable replay protection / deduplication",
+        "stream_scenario": "duplicate",
+    },
+    "reorder": {
+        "label": "Reordering Storm", "severity": "MEDIUM",
+        "description": "Sequences arriving out of order.",
+        "mitigation": "Buffer and re-sequence at receiver",
+        "stream_scenario": "reordered",
+    },
+}
+
+
+@app.route("/api/attack", methods=["POST"])
+def simulate_attack():
+    """Generate an attack stream for the Live Attack Lab + detection."""
+    data = request.get_json(silent=True) or {}
+    attack = str(data.get("attack", "scan")).lower()
+    if attack not in ATTACK_SCENARIOS:
+        return jsonify({
+            "success": False,
+            "error": "Unknown attack. Choose one of: "
+                     + ", ".join(sorted(ATTACK_SCENARIOS)),
+        }), 400
+    try:
+        count = int(data.get("count", 24))
+    except (TypeError, ValueError):
+        count = 24
+    count = max(6, min(count, 100))
+    spec = ATTACK_SCENARIOS[attack]
+
+    if attack == "scan":
+        ports = [22, 80, 443, 3389, 8080, 21, 25, 53, 23, 445, 3306, 5900]
+        packets = [{
+            "id": i + 1, "source": "10.0.0.9", "destination": "192.168.1.10",
+            "source_port": 40000 + i, "destination_port": port,
+            "protocol": "TCP", "sequence": 500 + i, "size": 64,
+            "integrity": "VALID", "status": "ANOMALY",
+        } for i, port in enumerate(ports[:max(6, min(count, len(ports)))])]
+    elif attack == "flood":
+        packets = generate_packet_stream(count, "normal")
+        for packet in packets:
+            packet["source"] = "203.0.113.66"
+            packet["status"] = "ANOMALY"
+    else:
+        packets = generate_packet_stream(count, spec["stream_scenario"])
+
+    analysis = analyze_packets(packets)
+    threats = detect_threats(packets, analysis)
+    return jsonify({
+        "success": True,
+        "attack": attack,
+        "label": spec["label"],
+        "severity": spec["severity"],
+        "description": spec["description"],
+        "mitigation": spec["mitigation"],
+        "count": len(packets),
+        "packets": packets,
+        "analysis": analysis,
+        "threats": threats,
+    })
+
+
 # ============================================================
 # SERVER ERROR HANDLER
 # ============================================================

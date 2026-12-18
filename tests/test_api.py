@@ -188,6 +188,35 @@ class TestPacketGuardAPI(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
+
+    def test_attack_lab_scan_detected(self):
+        response = self.client.post(
+            "/api/attack", json={"attack": "scan", "count": 12}
+        )
+        self.assertEqual(response.status_code, 200)
+        data = response.get_json()
+        self.assertTrue(data["success"])
+        self.assertEqual(data["attack"], "scan")
+        self.assertEqual(data["severity"], "HIGH")
+        self.assertIn("mitigation", data)
+        threat_types = {t["type"] for t in data["threats"]["threats"]}
+        self.assertIn("PORT_SCAN", threat_types)
+
+    def test_attack_lab_all_attacks_and_validation(self):
+        for attack in ["tamper", "flood", "dup", "reorder"]:
+            response = self.client.post(
+                "/api/attack", json={"attack": attack, "count": 24}
+            )
+            self.assertEqual(response.status_code, 200, attack)
+            data = response.get_json()
+            self.assertTrue(data["success"], attack)
+            self.assertGreaterEqual(data["count"], 6, attack)
+        response = self.client.post(
+            "/api/attack", json={"attack": "ransomware"}
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(response.get_json()["success"])
+
     def test_unknown_route_is_json_404(self):
         response = self.client.get("/no-such-page.html")
         self.assertEqual(response.status_code, 404)
