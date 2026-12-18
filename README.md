@@ -512,9 +512,22 @@ The login is a local demo gate (any username/password, stored only in your brows
 
 # 👤 Author
 
-**Om Sone** — MIT ADT University, Pune
+<div align="center">
 
-- GitHub: [github.com/soneom14](https://github.com/soneom14)
+<a href="https://github.com/soneom14"><img src="https://github.com/soneom14.png" width="80" alt="Om Sone on GitHub" style="border-radius: 50%;"></a>
+
+### [Om Sone](https://github.com/soneom14)
+
+Cybersecurity student · MIT ADT University, Pune · building India's affordable cyber-range for colleges
+
+Aspire Leaders Program 2026 graduate · SciX India Hackathon finalist
+
+[![GitHub followers](https://img.shields.io/github/followers/soneom14?style=social)](https://github.com/soneom14)
+[![PacketGuard stars](https://img.shields.io/github/stars/soneom14/-PacketGuard?style=social)](https://github.com/soneom14/-PacketGuard)
+
+[GitHub Profile](https://github.com/soneom14) · [▶️ PacketGuard Live Demo](https://soneom14.github.io/-PacketGuard/) · [PacketGuard Repo](https://github.com/soneom14/-PacketGuard) · [🛰️ ThreatScope (sister project)](https://soneom14.github.io/threatscope/)
+
+</div>
 
 ---
 
