@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛡️ PacketGuard — Live Demo</title>
+<meta name="description" content="PacketGuard: gamified cybersecurity & network packet analysis. Learn the Traffic • Detect the Anomaly • Defend the Network. Built by Om Sone.">
+<style>
+:root{--bg:#070b16;--panel:#0d1526;--panel2:#0a1120;--line:#1c2b4a;--txt:#e6f1ff;--mut:#94a3b8;--acc:#38bdf8;--acc2:#0284c7;--grn:#4ade80;--red:#f87171;--amb:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1000px 500px at 50% -10%,#12305e 0%,var(--bg) 55%);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding:20px 14px 40px}
+.wrap{max-width:860px;margin:0 auto}
+header{text-align:center;margin:14px 0 18px}
+header h1{font-size:clamp(28px,6vw,44px);letter-spacing:1px}
+header h1 span{color:var(--acc)}
+.tag{color:var(--acc);font-size:clamp(12px,2.6vw,15px);margin-top:4px}
+.live{display:inline-block;margin-top:10px;background:#052e16;color:var(--grn);border:1px solid #166534;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{flex:1;min-width:74px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--acc)}
+.stat span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.bar{height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .5s}
+.missions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:560px){.missions{grid-template-columns:1fr}}
+.m{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;color:var(--txt);cursor:pointer;width:100%;transition:.15s}
+.m:hover:not(:disabled){border-color:var(--acc);transform:translateY(-1px)}
+.m:disabled{opacity:.42;cursor:not-allowed}
+.m.done{border-color:#22c55e}
+.m b{display:block;font-size:14px;margin-bottom:3px}
+.m span{font-size:12px;color:var(--mut)}
+.m .xp{float:right;color:var(--amb);font-weight:700;font-size:12px}
+label{font-size:12px;color:var(--mut)}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:#fff;margin:8px 0 12px;font-size:15px}
+.btn{padding:11px 18px;border-radius:10px;border:0;background:var(--acc2);color:#fff;cursor:pointer;font-weight:700;font-size:14px}
+.btn:hover{background:#0369a1}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+th{color:var(--acc);text-align:left}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px}
+tr.row{opacity:0;animation:slide .35s forwards}
+@keyframes slide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.ok{color:var(--grn)} .bad{color:var(--red);font-weight:700} .warn{color:var(--amb);font-weight:700}
+.opt{display:block;width:100%;margin:8px 0;padding:12px;border-radius:10px;border:1px solid #2563eb;background:#0d1b33;color:var(--txt);cursor:pointer;text-align:left;font-size:14px}
+.opt:hover{background:#12305e}
+.feed{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.55;margin-top:14px}
+.feed.good{border-color:#22c55e}.feed.badf{border-color:#ef4444}
+h2{font-size:20px;margin-bottom:4px} .sub{color:var(--mut);font-size:13px}
+footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px;line-height:1.7}
+a{color:var(--acc)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🛡️ PACKET<span>GUARD</span></h1>
+  <div class="tag">Learn the Traffic • Detect the Anomaly • Defend the Network</div>
+  <div class="live">● LIVE PLAYABLE DEMO</div>
+</header>
+<div id="app"></div>
+<footer>
+  Built by <b>Om Sone</b> · MIT ADT University, Pune<br>
+  This demo is a static JavaScript port of the packet engine. The full version runs a Flask backend + Python packet engine locally —
+  <a href="https://github.com/soneom14/-PacketGuard" target="_blank" rel="noopener">view the code on GitHub</a>.
+</footer>
+</div>
+<script>
+"use strict";
+const MISSIONS=[
+ {n:"01 · Threat Identification",d:"Spot the suspicious traffic pattern",xp:50,sc:"threat",
+  brief:"A stream just hit the sensor. Analyse the destinations and identify the threat.",
+  q:"Which security issue is present in this stream?",
+  opts:["Port scan — one source probing many ports","Normal backup traffic","A duplicated packet"],a:0,
+  why:"One source sending tiny SYN probes to many different ports (22, 80, 443, 3389…) is reconnaissance — a port scan."},
+ {n:"02 · Packet Loss Investigation",d:"Find the missing sequence number",xp:50,sc:"loss",
+  brief:"A file transfer stream was captured. Check the sequence numbers carefully.",
+  q:"What happened in this stream?",
+  opts:["A packet was duplicated","A packet was lost in transit","A packet was tampered with"],a:1,
+  why:"The sequence numbers jump over one value — that packet never arrived. Classic packet loss."},
+ {n:"03 · Duplicate Packet Investigation",d:"Same packet, delivered twice",xp:50,sc:"dup",
+  brief:"The receiver reported redundant data. Inspect the stream.",
+  q:"What anomaly do you see?",
+  opts:["Packet reordering","Duplicate packet","Packet loss"],a:1,
+  why:"The same sequence number arrives twice with an identical checksum — a duplicate delivery."},
+ {n:"04 · Packet Reordering Investigation",d:"Packets arriving out of order",xp:50,sc:"reorder",
+  brief:"Latency jitter is suspected on this link. Verify from the capture.",
+  q:"What anomaly do you see?",
+  opts:["Packets arrived out of order","Packet tampering","Port scan"],a:0,
+  why:"A higher sequence number arrives before a lower one — the stream was reordered in transit."},
+ {n:"05 · Packet Tampering Investigation",d:"Integrity check failure",xp:50,sc:"tamper",
+  brief:"One packet looks wrong. Analyse the integrity (checksum) information.",
+  q:"What happened to the flagged packet?",
+  opts:["It was lost","Its payload was modified — checksum mismatch","It was duplicated"],a:1,
+  why:"Checksum FAIL means the payload no longer matches its integrity value — it was modified in transit."},
+ {n:"06 · Final Security Challenge",d:"Multiple anomalies, one stream",xp:100,sc:"mixed",
+  brief:"Final investigation: this stream contains several problems at once.",
+  q:"What is the correct assessment of this stream?",
+  opts:["Everything is normal","Multiple anomalies: loss + duplicate + tampering","Only a slow network"],a:1,
+  why:"A missing sequence, a repeated sequence, and a checksum failure together — a full multi-anomaly incident."}
+];
+const KEY="packetguardDemoV1";
+let S=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function fresh(){return{screen:"login",name:"",xp:0,unlocked:1,done:[],att:0,cor:0,cur:-1,msg:"",msgCls:"",stream:null}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S));render()}
+function level(xp){return xp>=350?5:xp>=200?4:xp>=100?3:xp>=50?2:1}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+// --- JS port of the Python packet engine ---
+function genStream(sc){
+  const base=rnd(100,900), count=8;
+  let pk=[];for(let i=0;i<count;i++)pk.push({seq:base+i,proto:i%3===2?"UDP":"TCP",size:rnd(256,1400),sum:"OK"});
+  const at=rnd(2,count-3);
+  if(sc==="threat"){const ports=[22,80,443,3389,8080,21,25,53];return ports.map((p,i)=>({seq:base+i,proto:"TCP/"+p,size:64,sum:"SYN"}))}
+  if(sc==="loss")pk.splice(at,1);
+  if(sc==="dup")pk.splice(at,0,{...pk[at]});
+  if(sc==="reorder"){const t=pk[at];pk[at]=pk[at+1];pk[at+1]=t}
+  if(sc==="tamper")pk[at]={...pk[at],sum:"FAIL"};
+  if(sc==="mixed"){const m=rnd(1,3);pk[m]={...pk[m],sum:"FAIL"};pk.splice(m+2,0,{...pk[m+1]});pk.splice(pk.length-2,1)}
+  return pk;
+}
+function statsHTML(){
+  const acc=S.att?Math.round(S.cor/S.att*100):100;
+  return `<div class="stats">
+   <div class="stat"><b>${S.xp}</b><span>XP</span></div>
+   <div class="stat"><b>${level(S.xp)}</b><span>Level</span></div>
+   <div class="stat"><b>${S.done.length}/6</b><span>Missions</span></div>
+   <div class="stat"><b>${acc}%</b><span>Accuracy</span></div></div>
+   <div class="bar"><i style="width:${S.done.length/6*100}%"></i></div>`;
+}
+function render(){
+  const el=document.getElementById("app");
+  if(S.screen==="login"){
+    el.innerHTML=`<div class="card"><h2>🔐 Defender Login</h2>
+    <p class="sub">Enter your username to enter the PacketGuard security lab. Progress saves in your browser.</p>
+    <label>Username</label><input id="nm" placeholder="Enter your username" value="${(S.name||"").replace(/"/g,"&quot;")}" maxlength="24">
+    <button class="btn" onclick="login()">Enter Security Lab →</button>
+    <div class="feed">🎯 <b>How to play:</b> 6 missions unlock one by one. Each mission, the packet engine generates a stream with a hidden anomaly — read the sequence numbers, protocols and checksums, then identify what happened. Correct answers earn XP and unlock the next mission; wrong answers drop your accuracy.</div></div>`;
+    return;
+  }
+  let h=`<div class="card"><h2>🖥️ ${S.cur>=0?"Simulator":"Dashboard"}</h2><p class="sub">Defender: <b>${S.name}</b></p>${statsHTML()}`;
+  if(S.cur<0){
+    h+=`<div class="missions">`+MISSIONS.map((m,i)=>{
+      const done=S.done.includes(i),open=i<S.unlocked;
+      return `<button class="m ${done?"done":""}" ${open?"":"disabled"} onclick="start(${i})">
+      <span class="xp">+${m.xp} XP</span><b>${done?"✅":open?"🔓":"🔒"} Mission ${m.n}</b><span>${m.d}</span></button>`}).join("")+`</div>`;
+    if(S.done.length===6)h+=`<div class="feed good">🏆 <b>ALL MISSIONS COMPLETE!</b> Final score: <b>${S.xp} XP</b>, Level <b>${level(S.xp)}</b>, accuracy <b>${S.att?Math.round(S.cor/S.att*100):100}%</b>. You defended the network, ${S.name}. 🛡️</div>`;
+    else if(S.msg)h+=`<div class="feed ${S.msgCls}">${S.msg}</div>`;
+    else h+=`<div class="feed">Pick an unlocked mission to start investigating.</div>`;
+    h+=`<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" onclick="resetAll()">↺ Reset progress</button><button class="btn ghost" onclick="logout()">Log out</button></div>`;
+  }else{
+    const m=MISSIONS[S.cur],rows=S.stream||[];
+    h+=`<h2 style="margin-top:16px">Mission ${m.n} <span style="color:var(--amb);font-size:13px">+${m.xp} XP</span></h2>
+    <p class="sub">${m.brief}</p>
+    <table><tr><th>SEQ</th><th>PROTOCOL</th><th>SIZE</th><th>CHECKSUM</th></tr>
+    ${rows.map((r,i)=>`<tr class="row" style="animation-delay:${i*0.09}s"><td>${r.seq}</td><td>${r.proto}</td><td>${r.size} B</td><td class="${r.sum==="OK"?"ok":r.sum==="SYN"?"warn":"bad"}">${r.sum}</td></tr>`).join("")}</table>
+    <b>${m.q}</b>`+m.opts.map((o,i)=>`<button class="opt" onclick="answer(${i})">${"ABC"[i]}. ${o}</button>`).join("");
+    h+=`<div class="feed ${S.msgCls}">${S.msg||"Analyse the stream, then choose. Wrong answers count against your accuracy."}</div>
+    <div style="margin-top:12px"><button class="btn ghost" onclick="back()">← Back to dashboard</button></div>`;
+  }
+  el.innerHTML=h+"</div>";
+}
+window.login=function(){const v=document.getElementById("nm").value.trim();S.name=v||"Defender";S.screen="dash";S.msg="";save()};
+window.logout=function(){S.screen="login";S.cur=-1;save()};
+window.start=function(i){S.cur=i;S.stream=genStream(MISSIONS[i].sc);S.msg="";S.msgCls="";save()};
+window.back=function(){S.cur=-1;S.msg="";save()};
+window.answer=function(i){
+  const m=MISSIONS[S.cur];S.att++;
+  if(i===m.a){
+    S.cor++;let gained=0;
+    if(!S.done.includes(S.cur)){S.done.push(S.cur);S.xp+=m.xp;gained=m.xp}
+    S.unlocked=Math.max(S.unlocked,Math.min(6,S.cur+2));
+    S.msg=`✅ <b>CORRECT!</b> ${m.why}${gained?` <b>+${gained} XP</b> earned.`:" (already completed — no extra XP)"} ${S.done.length===6?"":"Next mission unlocked 🔓"}`;
+    S.msgCls="good";S.cur=-1;
+  }else{
+    S.msg="❌ <b>Not quite.</b> Re-examine the sequence numbers and checksums — the anomaly is in there. Accuracy updated, try again (stream regenerated).";
+    S.msgCls="badf";S.stream=genStream(m.sc);
+  }
+  save();
+};
+window.resetAll=function(){const name=S.name;S=fresh();S.name=name;S.screen="dash";save()};
+render();
+</script>
+</body>
+</html>

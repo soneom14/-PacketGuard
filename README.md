@@ -17,6 +17,16 @@
 
 </p>
 
+<p align="center">
+
+### ▶️ [**Play the Live Demo**](https://soneom14.github.io/-PacketGuard/)
+
+<a href="https://soneom14.github.io/-PacketGuard/"><img src="https://img.shields.io/badge/Live%20Demo-Play%20Now-22c55e?style=for-the-badge"></a>
+
+</p>
+
+> **Live Demo vs Full Version:** The [live demo](https://soneom14.github.io/-PacketGuard/) is a standalone static JavaScript port of the packet engine — login, dashboard, all 6 missions, XP/levels/accuracy, playable instantly in the browser with no install. The full version in this repo runs the Flask backend + Python packet engine locally (see [Installation](#-installation)), where streams are generated and analysed server-side via `/api/simulate`.
+
 ---
 
 # 📌 Table of Contents
