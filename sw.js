@@ -1,6 +1,6 @@
 /* PacketGuard v3 service worker — offline-first for college labs.
    Cache-first for the app shell; network fallback for everything else. */
-const CACHE = "packetguard-v3-tutorial";
+const CACHE = "packetguard-v3-tutorial-video";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

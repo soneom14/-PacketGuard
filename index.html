@@ -99,6 +99,7 @@ canvas.lab{width:100%;height:260px;background:#050914;border:1px solid var(--lin
 .tut-dots i.on{background:var(--acc)}
 .tut-check{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:13px;margin-top:14px;cursor:pointer}
 .tut-check input{width:auto;margin:0}
+.tut-video{margin-top:14px}.tut-video video{width:100%;max-width:880px;display:block;margin:0 auto;border-radius:14px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}.tut-video .sub{text-align:center;margin-top:8px}
 @media(max-width:700px){.tut-modal{padding:17px}.tut-modal h2{font-size:19px}.howto-steps{grid-template-columns:1fr}}
 @media(max-width:700px){canvas.lab{height:200px} nav button{flex:1 1 30%}}
 </style>
@@ -280,6 +281,9 @@ function renderHowTo(){
  el.innerHTML=`<section class="card howto" aria-label="How to use PacketGuard">
   <div class="howto-head"><div><h2>${t("howtoTitle")}</h2><p class="sub">${t("howtoSub")}</p></div>
   <button class="btn purp" onclick="openTutorial(0)">${t("howto")}</button></div>
+  <div class="tut-video"><video id="tutVideo" controls preload="none" poster="assets/attack-lab.svg" playsinline aria-label="PacketGuard gameplay tutorial video"></video>
+   <p class="sub"><button class="btn" onclick="loadTutorialVideo(this)">▶ ${S.lang==="hi"?"गेमप्ले ट्यूटोरियल चलाएँ (1 मिनट)":"Play gameplay tutorial (1 minute)"}</button></p>
+   <p class="sub">▶ ${S.lang==="hi"?"1-मिनट गेमप्ले ट्यूटोरियल देखें — प्रोफ़ाइल, मिशन, अटैक लैब, कक्षा, PCAP और प्रमाणपत्र।":"Watch the 1-minute gameplay tutorial — profile, mission, Attack Lab, class, PCAP and certificate."}</p></div>
   <div class="howto-steps">${d.steps.map((st,i)=>
    `<button class="howto-step" onclick="tutorialGo('${st.view}')"><span class="num">${i+1}</span>
     <b>${st.icon} ${st.title}</b><span>${st.body}</span></button>`).join("")}</div></section>`;
@@ -314,6 +318,13 @@ window.closeTutorial=function(silent){
  const el=document.getElementById("tutorial");if(el)el.innerHTML="";
 };
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTutorial()});
+window.loadTutorialVideo=async function(btn){const v=document.getElementById("tutVideo");if(!v)return;if(v.src){v.play();return}
+ btn.disabled=true;btn.textContent="Loading tutorial…";
+ try{const parts=await Promise.all([0,1,2,3,4,5,6,7].map(async i=>{const r=await fetch("assets/tutorial-part-0"+i+".b64");if(!r.ok)throw new Error(r.status);return r.text()}));
+  const b64=parts.join("").replace(/\s/g,"");const bin=atob(b64);const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  v.src=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));btn.textContent="▶ Playing";v.play();
+ }catch(e){btn.disabled=false;btn.textContent="▶ Retry tutorial video"}};
 function maybeShowTutorial(){
  let hidden=false;try{hidden=localStorage.getItem("packetguardTutorialHidden")==="1"}catch(e){}
  if(!hidden)openTutorial(0);
