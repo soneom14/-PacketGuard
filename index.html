@@ -78,6 +78,28 @@ canvas.lab{width:100%;height:260px;background:#050914;border:1px solid var(--lin
 .alert{padding:10px 12px;border-radius:10px;margin:8px 0;border:1px solid var(--line);background:var(--panel2);font-size:13.5px;animation:slide .3s}
 .alert.HIGH{border-color:#ef4444}.alert.MEDIUM{border-color:#f59e0b}.alert.LOW{border-color:#22c55e}
 .qrbox{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* How to use tutorial */
+.howto{margin:14px 0}
+.howto-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.howto-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:12px}
+.howto-step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:var(--txt);cursor:pointer;width:100%}
+.howto-step:hover{border-color:var(--acc)}
+.howto-step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--acc2);color:#fff;font-weight:800;font-size:13px;margin-bottom:7px}
+.howto-step b{display:block;font-size:14px;margin-bottom:4px}
+.howto-step span{font-size:12.5px;color:var(--mut);line-height:1.5}
+.tut-backdrop{position:fixed;inset:0;background:rgba(2,6,17,.78);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.tut-modal{background:var(--panel);border:1px solid #2563eb;border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.55);animation:fadein .25s}
+.tut-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.tut-icon{font-size:38px;line-height:1}
+.tut-modal h2{font-size:22px;margin:8px 0 6px}
+.tut-modal p{color:var(--mut);line-height:1.65;font-size:14.5px}
+.tut-dots{display:flex;gap:6px;margin:16px 0 4px}
+.tut-dots i{height:6px;flex:1;border-radius:999px;background:var(--line)}
+.tut-dots i.on{background:var(--acc)}
+.tut-check{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:13px;margin-top:14px;cursor:pointer}
+.tut-check input{width:auto;margin:0}
+@media(max-width:700px){.tut-modal{padding:17px}.tut-modal h2{font-size:19px}.howto-steps{grid-template-columns:1fr}}
 @media(max-width:700px){canvas.lab{height:200px} nav button{flex:1 1 30%}}
 </style>
 </head>
@@ -91,7 +113,9 @@ canvas.lab{width:100%;height:260px;background:#050914;border:1px solid var(--lin
 </header>
 <div id="v3bar"></div>
 <nav id="nav"></nav>
+<div id="howto"></div>
 <div id="app"></div>
+<div id="tutorial"></div>
 <footer>
   Built by <b>Om Sone</b> · MIT ADT University, Pune<br>
   PacketGuard v3 · Static JS port of the packet engine — the full version runs a Flask backend + Python packet engine
@@ -218,12 +242,82 @@ const VIEWS=[["game","🎮 Game"],["attack","⚡ Live Attack Lab"],["impact","�
 const I18N={en:{game:"🎮 Game",attack:"⚡ Live Attack Lab",impact:"📈 Impact",teacher:"👩‍🏫 Teacher Console",pcap:"🔬 PCAP Lab",ctf:"🏴 CTF Event",pricing:"💰 Pricing",
  hero:"Train like a SOC analyst. Prove it with data.",herosub:"Real profiles, real classes, live attacks and measurable impact — built for Indian college labs, in English and Hindi, even offline.",
  play:"▶ Start defending",saved:"Profiles & progress are saved on this device only — no cloud account, no personal data leaves this browser.",
- profile:"Profile",langBtn:"हिंदी में देखें"},
+ profile:"Profile",langBtn:"हिंदी में देखें",howto:"❓ How to use",howtoTitle:"❓ How to use PacketGuard in 2 minutes",howtoSub:"New here? Follow these 7 steps — tap any step to jump straight to that screen."},
 hi:{game:"🎮 खेल",attack:"⚡ लाइव अटैक लैब",impact:"📈 प्रभाव",teacher:"👩‍🏫 शिक्षक कंसोल",pcap:"🔬 PCAP लैब",ctf:"🏴 CTF इवेंट",pricing:"💰 कीमत",
  hero:"SOC विश्लेषक की तरह ट्रेनिंग लें। डेटा से साबित करें।",herosub:"असली प्रोफ़ाइल, असली कक्षाएँ, लाइव हमले और मापने योग्य प्रभाव — भारतीय कॉलेज लैब के लिए, हिंदी और अंग्रेज़ी में, ऑफ़लाइन भी।",
  play:"▶ रक्षा शुरू करें",saved:"प्रोफ़ाइल और प्रगति केवल इस डिवाइस पर सेव होती है — कोई क्लाउड खाता नहीं, कोई निजी डेटा इस ब्राउज़र से बाहर नहीं जाता।",
- profile:"प्रोफ़ाइल",langBtn:"View in English"}};
+ profile:"प्रोफ़ाइल",langBtn:"View in English",howto:"❓ कैसे उपयोग करें",howtoTitle:"❓ 2 मिनट में PacketGuard कैसे उपयोग करें",howtoSub:"नए हैं? ये 7 चरण अपनाएँ — किसी भी चरण पर टैप करके सीधे उस स्क्रीन पर जाएँ।"}};
 function t(k){return (I18N[S.lang]||I18N.en)[k]||I18N.en[k]||k}
+
+/* ================= How to use tutorial ================= */
+const TUTORIAL={
+en:{skip:"Skip tutorial",back:"← Back",next:"Next →",finish:"Start defending 🛡️",tryIt:"Try it now →",
+ dontShow:"Don't show this again",stepOf:(a,b)=>"Step "+a+" of "+b,
+ steps:[
+  {icon:"🔐",view:"game",title:"Create your profile",body:"Enter a username, choose Student or Teacher, and add an optional PIN for shared college PCs. Your XP and progress save on this device — no account or install needed."},
+  {icon:"🎮",view:"game",title:"Play the 6 missions",body:"Missions unlock one by one. Read the packet stream (SEQ, protocol, checksum), spot the anomaly, and answer. The AI Mentor explains every answer and adapts difficulty to you."},
+  {icon:"⚡",view:"attack",title:"Defend in the Live Attack Lab",body:"Tap an attack — port scan, tampering, flood and more — watch the detector alert fire, then hit Mitigate as fast as you can. Faster defence = more points."},
+  {icon:"👩‍🏫",view:"teacher",title:"Teachers: create your class",body:"Open Teacher Console, name your class and create it. Share the join code or QR with students, track real accuracy and XP, and export marks as CSV."},
+  {icon:"🎓",view:"game",title:"Students: join with a code",body:"On the profile screen, type the class join code your teacher gave you (like PG-7K2QX) and tap Join class. Your progress then shows in the teacher's console on this device."},
+  {icon:"🔬",view:"pcap",title:"Investigate in the PCAP Lab",body:"Pick a built-in sample capture or upload your own .pcap/.txt/.csv. PacketGuard flags loss, duplicates, reordering, tampering and port scans with a graded report."},
+  {icon:"🏆",view:"impact",title:"Prove it & level up",body:"Check your Impact dashboard for accuracy growth, earn a certificate after all 6 missions, host a CTF event for your class, and see college pricing — free for students, ₹149/student/month for colleges."}]},
+hi:{skip:"ट्यूटोरियल छोड़ें",back:"← पीछे",next:"आगे →",finish:"रक्षा शुरू करें 🛡️",tryIt:"अभी आज़माएँ →",
+ dontShow:"यह फिर न दिखाएँ",stepOf:(a,b)=>"चरण "+a+" / "+b,
+ steps:[
+  {icon:"🔐",view:"game",title:"अपनी प्रोफ़ाइल बनाएँ",body:"यूज़रनेम डालें, छात्र या शिक्षक चुनें, और साझा कॉलेज PC के लिए वैकल्पिक PIN जोड़ें। आपका XP और प्रगति इसी डिवाइस पर सेव होती है — खाता या इंस्टॉल ज़रूरी नहीं।"},
+  {icon:"🎮",view:"game",title:"6 मिशन खेलें",body:"मिशन एक-एक करके खुलते हैं। पैकेट स्ट्रीम (SEQ, प्रोटोकॉल, चेकसम) पढ़ें, गड़बड़ी पहचानें और जवाब दें। AI Mentor हर जवाब समझाता है और कठिनाई आपके अनुसार बदलता है।"},
+  {icon:"⚡",view:"attack",title:"लाइव अटैक लैब में रक्षा करें",body:"कोई हमला चुनें — पोर्ट स्कैन, छेड़छाड़, फ्लड आदि — डिटेक्टर अलर्ट देखें, फिर जितनी तेज़ी से हो सके Mitigate दबाएँ। तेज़ रक्षा = ज़्यादा अंक।"},
+  {icon:"👩‍🏫",view:"teacher",title:"शिक्षक: अपनी कक्षा बनाएँ",body:"शिक्षक कंसोल खोलें, कक्षा का नाम दें और बनाएँ। जॉइन कोड या QR छात्रों से साझा करें, असली सटीकता और XP देखें, और अंक CSV में एक्सपोर्ट करें।"},
+  {icon:"🎓",view:"game",title:"छात्र: कोड से जुड़ें",body:"प्रोफ़ाइल स्क्रीन पर शिक्षक का दिया जॉइन कोड (जैसे PG-7K2QX) डालें और Join class दबाएँ। आपकी प्रगति इस डिवाइस पर शिक्षक के कंसोल में दिखेगी।"},
+  {icon:"🔬",view:"pcap",title:"PCAP लैब में जाँच करें",body:"बिल्ट-इन सैंपल कैप्चर चुनें या अपनी .pcap/.txt/.csv फ़ाइल अपलोड करें। PacketGuard लॉस, डुप्लिकेट, रीऑर्डर, छेड़छाड़ और पोर्ट स्कैन को ग्रेड रिपोर्ट के साथ बताता है।"},
+  {icon:"🏆",view:"impact",title:"साबित करें और आगे बढ़ें",body:"प्रभाव डैशबोर्ड में सटीकता की वृद्धि देखें, 6 मिशन पूरे करके प्रमाणपत्र पाएँ, कक्षा के लिए CTF इवेंट चलाएँ, और कॉलेज कीमत देखें — छात्रों के लिए मुफ़्त, कॉलेजों के लिए ₹149/छात्र/माह।"}]}};
+let tutStep=0;
+function tutData(){return TUTORIAL[S.lang]||TUTORIAL.en}
+function renderHowTo(){
+ const el=document.getElementById("howto");if(!el)return;
+ if(S.view!=="game"){el.innerHTML="";return}
+ const d=tutData();
+ el.innerHTML=`<section class="card howto" aria-label="How to use PacketGuard">
+  <div class="howto-head"><div><h2>${t("howtoTitle")}</h2><p class="sub">${t("howtoSub")}</p></div>
+  <button class="btn purp" onclick="openTutorial(0)">${t("howto")}</button></div>
+  <div class="howto-steps">${d.steps.map((st,i)=>
+   `<button class="howto-step" onclick="tutorialGo('${st.view}')"><span class="num">${i+1}</span>
+    <b>${st.icon} ${st.title}</b><span>${st.body}</span></button>`).join("")}</div></section>`;
+}
+window.tutorialGo=function(view){closeTutorial(true);S.view=view;if(view==="game"&&!activeProf())S.screen="login";save();
+ window.scrollTo({top:0,behavior:"smooth"})};
+window.openTutorial=function(step){tutStep=step||0;renderTutorial()};
+function renderTutorial(){
+ const el=document.getElementById("tutorial");if(!el)return;
+ const d=tutData(),st=d.steps[tutStep],last=tutStep===d.steps.length-1;
+ el.innerHTML=`<div class="tut-backdrop" onclick="if(event.target===this)closeTutorial()">
+  <div class="tut-modal" role="dialog" aria-modal="true" aria-label="How to use PacketGuard">
+   <div class="tut-top"><div class="tut-icon">${st.icon}</div>
+    <button class="btn ghost" style="padding:7px 11px" onclick="closeTutorial()" aria-label="Close tutorial">✕</button></div>
+   <p class="sub">${d.stepOf(tutStep+1,d.steps.length)}</p>
+   <h2>${st.title}</h2><p>${st.body}</p>
+   <div class="tut-dots">${d.steps.map((_,i)=>`<i class="${i<=tutStep?"on":""}"></i>`).join("")}</div>
+   <label class="tut-check"><input type="checkbox" id="tutDontShow"> ${d.dontShow}</label>
+   <div class="btnrow" style="justify-content:space-between">
+    <button class="btn ghost" onclick="closeTutorial()">${d.skip}</button>
+    <span style="display:flex;gap:8px;flex-wrap:wrap">
+     ${tutStep>0?`<button class="btn ghost" onclick="tutStep--;renderTutorial()">${d.back}</button>`:""}
+     <button class="btn ghost" onclick="tutorialGo('${st.view}')">${d.tryIt}</button>
+     ${last?`<button class="btn" onclick="closeTutorial()">${d.finish}</button>`
+           :`<button class="btn" onclick="tutStep++;renderTutorial()">${d.next}</button>`}
+    </span></div>
+  </div></div>`;
+}
+window.closeTutorial=function(silent){
+ const box=document.getElementById("tutDontShow");
+ if(box&&box.checked){try{localStorage.setItem("packetguardTutorialHidden","1")}catch(e){}}
+ const el=document.getElementById("tutorial");if(el)el.innerHTML="";
+};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTutorial()});
+function maybeShowTutorial(){
+ let hidden=false;try{hidden=localStorage.getItem("packetguardTutorialHidden")==="1"}catch(e){}
+ if(!hidden)openTutorial(0);
+}
 function renderNav(){
   document.getElementById("nav").innerHTML=VIEWS.map(([v,l])=>
    `<button class="${S.view===v?"on":""}" onclick="setView('${v}')">${t(v)}</button>`).join("");
@@ -232,6 +326,7 @@ function renderNav(){
 window.setView=function(v){S.view=v;save()};
 function render(){
   renderNav();
+  renderHowTo();
   const el=document.getElementById("app");
   if(S.view==="attack")return renderAttack(el);
   if(S.view==="impact")return renderImpact(el);
@@ -251,6 +346,7 @@ function renderGame(el){
     el.innerHTML=`<div class="hero"><h2>${t("hero")}</h2><p>${t("herosub")}</p>
     <div class="btnrow" style="justify-content:center"><button class="btn" onclick="document.getElementById('nm').focus()">${t("play")}</button>
     <button class="btn purp" onclick="setView('attack')">⚡ Live Attack Lab</button>
+    <button class="btn ghost" onclick="openTutorial(0)">${t("howto")}</button>
     <button class="btn ghost" onclick="toggleLang()">${t("langBtn")}</button></div></div>
     <div class="card"><h2>🔐 Defender Profile</h2>
     <p class="sub">${t("saved")}</p>
@@ -714,6 +810,7 @@ function renderV3Bar(){
   ${S.profiles.map(x=>`<option value="${x.id}" ${p&&x.id===p.id?"selected":""}>${esc(x.name)} · ${esc(x.role)} · ${x.xp||0} XP</option>`).join("")}
  </select>
  <button class="btn ghost" style="padding:8px 12px" onclick="setView('game');S.screen='login';save()">＋ New profile</button>
+ <button class="btn ghost" style="padding:8px 12px" onclick="openTutorial(0)">${t("howto")}</button>
  <button class="btn ghost" style="padding:8px 12px" onclick="toggleLang()">${t("langBtn")}</button>
  <span class="pill">v3 · offline-ready PWA</span>`;
 }
@@ -927,6 +1024,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
 }
 
 render();
+maybeShowTutorial();
 </script>
 </body>
 </html>
