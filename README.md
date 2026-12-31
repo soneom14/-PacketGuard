@@ -26,8 +26,9 @@
 # ⚡ Quick Start (30 seconds)
 
 1. **Open the live demo:** https://soneom14.github.io/-PacketGuard/ — works on phone, shared college PCs, and offline after first load (PWA).
-2. **Create a profile** (student or teacher), play Mission 01, then launch an attack in the **Live Attack Lab** and mitigate it.
-3. **Teachers:** create a class, share the join code / QR, watch real student progress in the Teacher Console, export marks CSV.
+2. **New here?** Follow the **❓ How to use** guided tutorial (7 steps, Hindi/English) or press **▶ Play gameplay tutorial** for a 1-minute video walkthrough — profile → mission → Live Attack Lab → teacher class → PCAP Lab → certificate.
+3. **Create a profile** (student or teacher), play Mission 01, then launch an attack in the **Live Attack Lab** and mitigate it.
+4. **Teachers:** create a class, share the join code / QR, watch real student progress in the Teacher Console, export marks CSV.
 
 **Run the full version locally:**
 
@@ -206,6 +207,7 @@ Built for the **SciX India Hackathon** prototype round: PacketGuard v3 turns the
 - **📈 Impact dashboard** — first-vs-latest accuracy, per-skill mastery bars, full attempt timeline, and an exportable impact report (CSV / print-to-PDF): measurable learning evidence for teachers and panels.
 - **🇮🇳 Hindi / English toggle** — main UI in English or हिंदी, persisted per device. Built for Bharat's colleges, not just metros.
 - **📱 QR join + offline PWA** — scan-to-open QR in the Teacher Console, installable app manifest and a service worker that caches the app shell, so PacketGuard keeps working on flaky college Wi-Fi after first load.
+- **❓ How to use tutorial + ▶ gameplay video** — a first-visit guided tour (7 steps, skippable, Hindi/English, reopen anytime via the ❓ button), a "How to use PacketGuard in 2 minutes" step section, and an embedded **1-minute gameplay tutorial video** showing real play: profile → mission → Attack Lab mitigation → teacher join code → PCAP report → certificate.
 - **✨ Polish** — landing hero, animations, mobile-responsive layout.
 - **✅ 33 automated tests** — including new `/api/attack` coverage (scan detection, all five attacks, validation).
 
